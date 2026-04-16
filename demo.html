@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ClawBot Widget Demo — Sunrise HVAC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg       : #faf8f4;
+    --dark     : #1c1917;
+    --accent   : #d97706;
+    --muted    : #78716c;
+    --surface  : #ffffff;
+    --border   : #e7e5e4;
+  }
+
+  body {
+    font-family    : 'DM Sans', sans-serif;
+    background     : var(--bg);
+    color          : var(--dark);
+    min-height     : 100vh;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position       : sticky;
+    top            : 0;
+    z-index        : 100;
+    background     : rgba(250,248,244,.92);
+    backdrop-filter: blur(12px);
+    border-bottom  : 1px solid var(--border);
+    padding        : 0 40px;
+    display        : flex;
+    align-items    : center;
+    justify-content: space-between;
+    height         : 64px;
+  }
+  .logo {
+    font-family : 'DM Serif Display', serif;
+    font-size   : 22px;
+    color       : var(--dark);
+    letter-spacing: -.5px;
+  }
+  .logo span { color: var(--accent); }
+  nav ul {
+    display     : flex;
+    gap         : 28px;
+    list-style  : none;
+  }
+  nav a {
+    text-decoration : none;
+    color           : var(--muted);
+    font-size       : 14px;
+    font-weight     : 500;
+    transition      : color .2s;
+  }
+  nav a:hover { color: var(--dark); }
+  .nav-cta {
+    background    : var(--dark) !important;
+    color         : #fff !important;
+    padding       : 8px 18px;
+    border-radius : 8px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding         : 100px 40px 80px;
+    max-width       : 700px;
+    margin          : 0 auto;
+    text-align      : center;
+  }
+  .hero-badge {
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 6px;
+    background      : #fef3c7;
+    color           : #92400e;
+    font-size       : 12px;
+    font-weight     : 600;
+    padding         : 5px 12px;
+    border-radius   : 100px;
+    margin-bottom   : 24px;
+    letter-spacing  : .5px;
+    text-transform  : uppercase;
+  }
+  .hero h1 {
+    font-family    : 'DM Serif Display', serif;
+    font-size      : clamp(38px, 7vw, 62px);
+    line-height    : 1.1;
+    letter-spacing : -1.5px;
+    margin-bottom  : 20px;
+    color          : var(--dark);
+  }
+  .hero h1 em {
+    font-style : normal;
+    color      : var(--accent);
+  }
+  .hero p {
+    font-size     : 18px;
+    color         : var(--muted);
+    line-height   : 1.65;
+    margin-bottom : 36px;
+    max-width     : 520px;
+    margin-inline : auto;
+  }
+  .btn-group { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary {
+    padding         : 13px 28px;
+    background      : var(--dark);
+    color           : #fff;
+    border          : none;
+    border-radius   : 10px;
+    font-family     : 'DM Sans', sans-serif;
+    font-size       : 15px;
+    font-weight     : 600;
+    cursor          : pointer;
+    transition      : transform .2s, box-shadow .2s;
+    text-decoration : none;
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 8px;
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.15); }
+  .btn-secondary {
+    padding       : 13px 28px;
+    background    : transparent;
+    color         : var(--dark);
+    border        : 1.5px solid var(--border);
+    border-radius : 10px;
+    font-family   : 'DM Sans', sans-serif;
+    font-size     : 15px;
+    font-weight   : 500;
+    cursor        : pointer;
+    transition    : border-color .2s, background .2s;
+    text-decoration : none;
+  }
+  .btn-secondary:hover { border-color: var(--dark); background: var(--surface); }
+
+  /* ── Services grid ── */
+  .section { padding: 72px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size      : 12px;
+    font-weight    : 700;
+    letter-spacing : 2px;
+    text-transform : uppercase;
+    color          : var(--accent);
+    margin-bottom  : 12px;
+  }
+  .section h2 {
+    font-family   : 'DM Serif Display', serif;
+    font-size     : clamp(28px, 4vw, 42px);
+    letter-spacing: -.8px;
+    margin-bottom : 48px;
+    max-width     : 500px;
+  }
+
+  .services {
+    display               : grid;
+    grid-template-columns : repeat(auto-fill, minmax(260px, 1fr));
+    gap                   : 20px;
+  }
+  .service-card {
+    background    : var(--surface);
+    border        : 1px solid var(--border);
+    border-radius : 16px;
+    padding       : 28px;
+    transition    : box-shadow .25s, transform .25s;
+  }
+  .service-card:hover {
+    box-shadow : 0 8px 32px rgba(0,0,0,.08);
+    transform  : translateY(-3px);
+  }
+  .service-icon {
+    width           : 44px;
+    height          : 44px;
+    background      : #fef3c7;
+    border-radius   : 12px;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    font-size       : 22px;
+    margin-bottom   : 16px;
+  }
+  .service-card h3 {
+    font-size     : 16px;
+    font-weight   : 700;
+    margin-bottom : 8px;
+  }
+  .service-card p {
+    font-size   : 14px;
+    color       : var(--muted);
+    line-height : 1.6;
+  }
+
+  /* ── Reviews ── */
+  .reviews { padding: 72px 40px; background: var(--dark); }
+  .reviews-inner { max-width: 1100px; margin: 0 auto; }
+  .reviews .section-label { color: var(--accent); }
+  .reviews h2 {
+    font-family   : 'DM Serif Display', serif;
+    font-size     : clamp(28px, 4vw, 42px);
+    letter-spacing: -.8px;
+    color         : #fff;
+    margin-bottom : 40px;
+  }
+  .review-grid {
+    display               : grid;
+    grid-template-columns : repeat(auto-fill, minmax(280px, 1fr));
+    gap                   : 16px;
+  }
+  .review-card {
+    background    : rgba(255,255,255,.06);
+    border        : 1px solid rgba(255,255,255,.1);
+    border-radius : 14px;
+    padding       : 22px;
+  }
+  .stars { color: var(--accent); font-size: 14px; margin-bottom: 10px; }
+  .review-card p {
+    color       : rgba(255,255,255,.75);
+    font-size   : 14px;
+    line-height : 1.65;
+    margin-bottom: 14px;
+  }
+  .reviewer {
+    font-size   : 13px;
+    color       : rgba(255,255,255,.45);
+    font-weight : 600;
+  }
+
+  /* ── CTA Banner ── */
+  .cta-banner {
+    padding    : 80px 40px;
+    text-align : center;
+  }
+  .cta-banner h2 {
+    font-family   : 'DM Serif Display', serif;
+    font-size     : clamp(28px, 5vw, 46px);
+    letter-spacing: -1px;
+    margin-bottom : 16px;
+  }
+  .cta-banner p {
+    color         : var(--muted);
+    font-size     : 17px;
+    margin-bottom : 32px;
+    max-width     : 440px;
+    margin-inline : auto;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top  : 1px solid var(--border);
+    padding     : 28px 40px;
+    display     : flex;
+    align-items : center;
+    justify-content: space-between;
+    font-size   : 13px;
+    color       : var(--muted);
+    flex-wrap   : wrap;
+    gap         : 12px;
+  }
+
+  /* ── Demo note ── */
+  .demo-banner {
+    background     : #1c1917;
+    color          : #d6d3d1;
+    text-align     : center;
+    padding        : 10px 20px;
+    font-size      : 13px;
+    letter-spacing : .2px;
+  }
+  .demo-banner strong { color: #fbbf24; }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .hero  { padding: 60px 20px 50px; }
+    .section, .cta-banner { padding: 52px 20px; }
+    .reviews { padding: 52px 20px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🤖 <strong>ClawBot Widget Demo</strong> — Click the chat bubble in the bottom-right corner to see it in action.
+  This simulates a client website (Sunrise HVAC) with the widget embedded.
+</div>
+
+<nav>
+  <div class="logo">Sunrise <span>HVAC</span></div>
+  <ul>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Reviews</a></li>
+    <li><a href="#" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">⚡ Same-Day Service Available</div>
+  <h1>South Florida's Most <em>Trusted</em> HVAC Company</h1>
+  <p>From emergency repairs to full system installations, we keep your home cool and comfortable year-round — with a 100% satisfaction guarantee.</p>
+  <div class="btn-group">
+    <a href="#" class="btn-primary">📅 Schedule Service</a>
+    <a href="#" class="btn-secondary">📞 Call (954) 555-0180</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">What We Do</div>
+  <h2>Full-service HVAC for every need</h2>
+  <div class="services">
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <h3>AC Installation</h3>
+      <p>New system installs with same-week scheduling. All major brands, licensed and insured.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>AC Repair</h3>
+      <p>Fast diagnosis and repair for any make or model. Emergency service available 24/7.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌡️</div>
+      <h3>Maintenance Plans</h3>
+      <p>Annual tune-up plans to prevent breakdowns before they happen. Save up to 30%.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💨</div>
+      <h3>Air Quality</h3>
+      <p>UV purifiers, HEPA filtration, and duct cleaning for healthier indoor air.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="reviews-inner">
+    <div class="section-label">Google Reviews</div>
+    <h2>What our customers say</h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"AC went out on a Saturday night. They had a tech out within 2 hours and fixed it same night. Incredible service."</p>
+        <div class="reviewer">Marcus T. — Pompano Beach</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Best HVAC company in South Florida. Fair pricing, honest work, and they show up when they say they will."</p>
+        <div class="reviewer">Yolanda R. — Boca Raton</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Replaced our whole system for a fair price. The install team was professional and cleaned everything up after."</p>
+        <div class="reviewer">James K. — Fort Lauderdale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <h2>Ready to book your service?</h2>
+  <p>Chat with our AI assistant below or call us directly — we're here 24/7.</p>
+  <a href="#" class="btn-primary">📅 Book an Appointment</a>
+</section>
+
+<footer>
+  <span>© 2025 Sunrise HVAC · Pompano Beach, FL · License #CAC1816XXX</span>
+  <span>Privacy Policy · Terms</span>
+</footer>
+
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  CLAWBOT WIDGET EMBED — this is the ONE line clients add ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<script>
+  // Mock config server so demo works without a live backend
+  window.__CLAWBOT_DEMO__ = {
+    businessName : 'Sunrise HVAC',
+    botName      : 'ClawBot',
+    greeting     : "Hi! I'm ClawBot, Sunrise HVAC's AI assistant. Are you looking to schedule a repair, get a quote, or ask about our services?",
+    primaryColor : '#1c1917',
+    accentColor  : '#d97706',
+    collectLeads : true,
+    leadTrigger  : 2,
+  };
+</script>
+
+<script src="clawbot-widget.js?clientId=sunrise-hvac-demo" data-position="right"></script>
+
+<script>
+  // ── Demo override: intercept fetch calls so demo works without a real backend ──
+  const _origFetch = window.fetch;
+  window.fetch = async function(url, opts) {
+    const u = String(url);
+
+    // Config endpoint
+    if (u.includes('/api/widget-config')) {
+      return new Response(JSON.stringify(window.__CLAWBOT_DEMO__), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // Lead capture endpoint
+    if (u.includes('/api/leads')) {
+      console.log('[Demo] Lead captured:', JSON.parse(opts.body));
+      return new Response(JSON.stringify({ ok: true }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // Chat endpoint — use real Claude API via Anthropic
+    if (u.includes('/api/chat')) {
+      const body    = JSON.parse(opts.body);
+      const history = (body.history || []).map(m => ({
+        role    : m.role === 'bot' || m.role === 'assistant' ? 'assistant' : 'user',
+        content : m.content || m.text || ''
+      })).filter(m => m.content);
+
+      const systemPrompt = `You are ClawBot, the AI assistant for Sunrise HVAC, an HVAC company in South Florida (Pompano Beach).
+Your job: help website visitors with service questions, provide pricing estimates, capture their contact info for follow-up, and book appointments.
+Business hours: Mon-Sat 7am-8pm, emergency service 24/7.
+Services: AC repair, installation, maintenance plans, air quality.
+Keep replies short (2-4 sentences), conversational, and friendly.
+When asked for pricing, give a realistic range and offer to have someone call with an exact quote.`;
+
+      const resp = await _origFetch('https://api.anthropic.com/v1/messages', {
+        method  : 'POST',
+        headers : { 'Content-Type': 'application/json' },
+        body    : JSON.stringify({
+          model      : 'claude-sonnet-4-20250514',
+          max_tokens : 256,
+          system     : systemPrompt,
+          messages   : [
+            ...history,
+            { role: 'user', content: body.message }
+          ]
+        })
+      });
+
+      const data  = await resp.json();
+      const reply = data.content?.[0]?.text || "I'm sorry, I couldn't process that. Please try again.";
+      return new Response(JSON.stringify({ reply }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    return _origFetch(url, opts);
+  };
+</script>
+
+</body>
+</html>

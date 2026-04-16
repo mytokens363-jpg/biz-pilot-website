@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Biz-Pilot.ai Legal Center: Privacy Policy, Terms of Service, Credit Disclosure, and Refund Policy for the Biz-Pilot platform.">
+  <meta property="og:title" content="Legal — Biz-Pilot.ai">
+  <meta property="og:description" content="Privacy Policy, Terms of Service, Credit Disclosure, and Refund Policy for Biz-Pilot.ai.">
+  <meta property="og:url" content="https://biz-pilot.ai/legal.html">
+  <meta property="og:type" content="website">
+  <title>Legal — Biz-Pilot</title>
+  <link rel="icon" href="/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0e1117;
+      --border: #1e2330;
+      --accent: #2563eb;
+      --accent-glow: rgba(37,99,235,0.18);
+      --text: #e2e8f0;
+      --muted: #6b7280;
+      --dim: #9ca3af;
+      --heading: #f8fafc;
+      --tag: #1e2a45;
+      --tag-text: #60a5fa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-mark {
+      width: 34px; height: 34px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px; font-weight: 500;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .logo-name {
+      font-size: 16px; font-weight: 600;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      margin-left: auto;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: calc(100vh - 70px);
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 36px 24px;
+      position: sticky;
+      top: 70px;
+      height: calc(100vh - 70px);
+      overflow-y: auto;
+    }
+    .sidebar-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--dim);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.18s;
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .nav-link:hover { background: var(--border); color: var(--text); }
+    .nav-link.active {
+      background: var(--accent-glow);
+      border-color: rgba(37,99,235,0.35);
+      color: #93c5fd;
+    }
+    .nav-link .icon { font-size: 15px; flex-shrink: 0; }
+    .updated-tag {
+      margin-top: 32px;
+      padding: 12px 14px;
+      background: var(--tag);
+      border-radius: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--tag-text);
+      line-height: 1.6;
+    }
+
+    /* ── Content ── */
+    .content {
+      padding: 48px 56px;
+      max-width: 800px;
+    }
+
+    .doc { display: none; animation: fadeIn 0.3s ease; }
+    .doc.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .doc-header {
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tag);
+      color: var(--tag-text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .doc-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .doc-meta {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 36px 0 12px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 3px; height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--dim);
+      margin: 24px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    p { margin-bottom: 14px; color: var(--text); font-size: 14.5px; }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+    li {
+      margin-bottom: 6px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .callout {
+      background: #0f1a2e;
+      border: 1px solid rgba(37,99,235,0.3);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 13.5px;
+      color: #93c5fd;
+      line-height: 1.65;
+    }
+    .callout strong { color: #bfdbfe; }
+
+    .warning {
+      background: #1a0f0f;
+      border: 1px solid rgba(239,68,68,0.25);
+      border-left: 3px solid #ef4444;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 13.5px;
+      color: #fca5a5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13.5px;
+    }
+    th {
+      background: var(--border);
+      color: var(--dim);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    strong { color: var(--heading); font-weight: 600; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-top: 36px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .contact-icon { font-size: 22px; margin-top: 2px; }
+    .contact-info { font-size: 13.5px; }
+    .contact-info strong { display: block; margin-bottom: 4px; }
+
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 20px; }
+      .content { padding: 28px 20px; }
+      .topbar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="logo-mark">BP</div>
+  <div class="logo-name">Biz-Pilot</div>
+  <div class="logo-sub">by Witcrafters Inc — Legal Center</div>
+</div>
+
+<div class="layout">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Legal Documents</div>
+    <a class="nav-link active" onclick="return show('privacy', event)" href="#">
+      <span class="icon">🔒</span> Privacy Policy
+    </a>
+    <a class="nav-link" onclick="return show('terms', event)" href="#">
+      <span class="icon">📋</span> Terms of Service
+    </a>
+    <a class="nav-link" onclick="return show('credit', event)" href="#">
+      <span class="icon">📊</span> Credit Disclosure
+    </a>
+    <a class="nav-link" onclick="return show('refund', event)" href="#">
+      <span class="icon">💳</span> Refund Policy
+    </a>
+    <div class="updated-tag">
+      Last updated<br/>
+      <strong>March 9, 2025</strong><br/><br/>
+      Jurisdiction<br/>
+      <strong>Florida, USA</strong>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- ══════════════════════════════════════
+         PRIVACY POLICY
+    ══════════════════════════════════════ -->
+    <div class="doc active" id="privacy">
+      <div class="doc-header">
+        <div class="doc-badge">🔒 Privacy Policy</div>
+        <div class="doc-title">Privacy Policy</div>
+        <div class="doc-meta">Effective Date: March 9, 2025 &nbsp;·&nbsp; Witcrafters Inc &nbsp;·&nbsp; biz-pilot.ai</div>
+      </div>
+
+      <div class="callout">
+        <strong>Summary:</strong> Biz-Pilot collects business and personal information to provide credit-building and AI automation services. We take your data seriously and comply with applicable federal and Florida state privacy laws, including the Florida Digital Bill of Rights (FDBR) and the Fair Credit Reporting Act (FCRA).
+      </div>
+
+      <h2>1. Who We Are</h2>
+      <p><strong>Witcrafters Inc</strong> ("Company," "we," "us," or "our") operates the Biz-Pilot platform accessible at <a href="https://biz-pilot.ai">biz-pilot.ai</a>. We are incorporated in the State of Florida and serve businesses located in the United States. Our registered address and primary contact for privacy matters: <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a>.</p>
+
+      <h2>2. Information We Collect</h2>
+
+      <h3>2.1 Identity & Business Information</h3>
+      <ul>
+        <li>Legal business name, DBA, business address, state of formation</li>
+        <li>Owner name(s), title(s), date of birth</li>
+        <li>Business phone number and email address</li>
+        <li>Employer Identification Number (EIN) and/or Social Security Number (SSN) of authorized signers</li>
+        <li>DUNS number, NAICS/SIC codes</li>
+      </ul>
+
+      <h3>2.2 Financial & Credit Information</h3>
+      <ul>
+        <li>Business bank account details (for Net 30 tradeline purposes)</li>
+        <li>Credit profile information submitted to or retrieved from Dun &amp; Bradstreet (D&amp;B), Experian Business, and Equifax Business</li>
+        <li>Paydex scores, credit utilization data, and tradeline history</li>
+      </ul>
+
+      <h3>2.3 Payment Information</h3>
+      <ul>
+        <li>Credit/debit card details processed via our PCI-DSS compliant payment processor (Stripe Inc.)</li>
+        <li>Billing address and subscription tier</li>
+        <li>We do not store raw card numbers on our servers</li>
+      </ul>
+
+      <h3>2.4 Usage & Technical Data</h3>
+      <ul>
+        <li>IP address, browser type, device identifiers, operating system</li>
+        <li>Pages visited, features used, session duration, click-stream data</li>
+        <li>ClawBot AI conversation logs (chat and voice transcripts)</li>
+        <li>Cookies and similar tracking technologies (see Section 7)</li>
+      </ul>
+
+      <h2>3. How We Use Your Information</h2>
+      <table>
+        <thead>
+          <tr><th>Purpose</th><th>Legal Basis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Provide and maintain your Biz-Pilot subscription</td><td>Contract performance</td></tr>
+          <tr><td>Report Net 30 tradelines to D&amp;B, Experian &amp; Equifax</td><td>Contract performance + FCRA</td></tr>
+          <tr><td>Process subscription payments</td><td>Contract performance</td></tr>
+          <tr><td>Operate ClawBot AI chat and voice agents</td><td>Contract performance</td></tr>
+          <tr><td>Verify business identity and prevent fraud</td><td>Legitimate interest / Legal obligation</td></tr>
+          <tr><td>Send transactional and service emails</td><td>Contract performance</td></tr>
+          <tr><td>Send marketing communications (opt-out available)</td><td>Consent / Legitimate interest</td></tr>
+          <tr><td>Improve platform features and AI models</td><td>Legitimate interest</td></tr>
+          <tr><td>Comply with legal obligations</td><td>Legal obligation</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Sharing of Your Information</h2>
+      <p>We do not sell your personal or business information. We share data only as follows:</p>
+      <ul>
+        <li><strong>Credit Bureaus:</strong> Dun &amp; Bradstreet, Experian Business, and Equifax Business — to report tradeline payment history as part of the credit-building service you have purchased.</li>
+        <li><strong>Payment Processor:</strong> Stripe Inc., for subscription billing. Stripe's privacy policy governs their handling of payment data.</li>
+        <li><strong>AI Infrastructure Providers:</strong> Third-party AI providers that power ClawBot, subject to data processing agreements.</li>
+        <li><strong>Service Providers:</strong> Hosting, analytics, email delivery, and customer support tools — bound by confidentiality and data processing agreements.</li>
+        <li><strong>Legal Compliance:</strong> We may disclose information when required by law, court order, or governmental authority, or to protect the rights and safety of Witcrafters Inc and its users.</li>
+      </ul>
+
+      <h2>5. FCRA — Fair Credit Reporting Act Disclosures</h2>
+      <div class="callout">
+        Because we furnish consumer and business credit information to credit reporting agencies, we are subject to the Fair Credit Reporting Act (15 U.S.C. § 1681 et seq.). We maintain reasonable procedures to ensure accuracy of reported data and will investigate disputes in accordance with FCRA requirements.
+      </div>
+      <ul>
+        <li>You have the right to dispute inaccurate information reported to credit bureaus.</li>
+        <li>To initiate a dispute, email <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a> with your business name, the disputed item, and supporting documentation.</li>
+        <li>We will investigate and respond within 30 days as required by applicable law.</li>
+        <li>We will not furnish information we know or reasonably believe to be inaccurate.</li>
+      </ul>
+
+      <h2>6. Florida Digital Bill of Rights (FDBR)</h2>
+      <p>For Florida residents who qualify under the Florida Digital Bill of Rights (effective July 1, 2024), you may have rights including:</p>
+      <ul>
+        <li><strong>Right to Access:</strong> Request a copy of personal data we hold about you.</li>
+        <li><strong>Right to Correction:</strong> Request correction of inaccurate personal data.</li>
+        <li><strong>Right to Deletion:</strong> Request deletion of personal data, subject to legal obligations.</li>
+        <li><strong>Right to Opt-Out:</strong> Opt out of the processing of personal data for targeted advertising or profiling.</li>
+        <li><strong>Right to Data Portability:</strong> Receive a portable copy of your data in a commonly used format.</li>
+      </ul>
+      <p>To exercise any of these rights, contact <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a>. We will respond within 45 days. We will not discriminate against you for exercising your privacy rights.</p>
+
+      <h2>7. Cookies & Tracking</h2>
+      <ul>
+        <li><strong>Essential Cookies:</strong> Required for platform functionality and authentication. Cannot be disabled.</li>
+        <li><strong>Analytics Cookies:</strong> Help us understand usage patterns (e.g., Google Analytics). You may opt out via your browser settings.</li>
+        <li><strong>Marketing Cookies:</strong> Used to deliver relevant ads. You may opt out through our cookie banner or by contacting us.</li>
+      </ul>
+      <p>By continuing to use our platform after being presented with our cookie notice, you consent to our use of non-essential cookies.</p>
+
+      <h2>8. Data Retention</h2>
+      <ul>
+        <li>Account data is retained for the duration of your subscription plus 7 years to meet financial and legal recordkeeping obligations.</li>
+        <li>Credit reporting data may be retained longer as required by FCRA.</li>
+        <li>AI conversation logs (ClawBot) are retained for up to 24 months for quality improvement and dispute resolution.</li>
+      </ul>
+
+      <h2>9. Security</h2>
+      <p>We implement industry-standard security controls including TLS encryption in transit, AES-256 encryption at rest, access controls, and regular security assessments. However, no method of transmission over the internet is 100% secure. In the event of a data breach affecting your rights, we will notify you as required by Florida Statute § 501.171.</p>
+
+      <h2>10. Children's Privacy</h2>
+      <p>Biz-Pilot is a business-to-business platform intended solely for businesses and business owners aged 18 or older. We do not knowingly collect personal information from anyone under 18. If we become aware that a minor has submitted data, we will delete it promptly.</p>
+
+      <h2>11. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Material changes will be communicated via email and/or a notice on our platform at least 30 days before taking effect. Continued use of Biz-Pilot after changes constitutes acceptance.</p>
+
+      <div class="contact-box">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <strong>Privacy Inquiries</strong>
+          Witcrafters Inc — Privacy Office<br/>
+          <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a><br/>
+          Florida, United States
+        </div>
+      </div>
+    </div><!-- /privacy -->
+
+
+    <!-- ══════════════════════════════════════
+         TERMS OF SERVICE
+    ══════════════════════════════════════ -->
+    <div class="doc" id="terms">
+      <div class="doc-header">
+        <div class="doc-badge">📋 Terms of Service</div>
+        <div class="doc-title">Terms of Service</div>
+        <div class="doc-meta">Effective Date: March 9, 2025 &nbsp;·&nbsp; Witcrafters Inc &nbsp;·&nbsp; biz-pilot.ai</div>
+      </div>
+
+      <div class="callout">
+        <strong>Please read carefully.</strong> By creating an account or using Biz-Pilot, you agree to these Terms. If you do not agree, do not use the platform. These Terms constitute a binding legal agreement between you and Witcrafters Inc.
+      </div>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>These Terms of Service ("Terms") govern your access to and use of the Biz-Pilot platform operated by <strong>Witcrafters Inc</strong>, a Florida corporation ("Company," "we," "us"). By registering for, accessing, or using Biz-Pilot, you ("Customer," "you") agree to be bound by these Terms and our Privacy Policy, Credit Disclosure, and Refund Policy, all incorporated herein by reference.</p>
+      <p>You represent and warrant that you are at least 18 years of age, legally authorized to enter contracts, and acting on behalf of a lawfully formed business entity.</p>
+
+      <h2>2. Services Provided</h2>
+      <p>Biz-Pilot provides a cloud-based SaaS platform that includes:</p>
+      <ul>
+        <li><strong>Business Credit Builder:</strong> Establishment of Net 30 vendor tradelines reported to Dun &amp; Bradstreet, Experian Business, and Equifax Business to help build your business credit profile.</li>
+        <li><strong>ClawBot AI Chat:</strong> A 24/7 AI-powered chat agent for lead capture and appointment booking, embeddable on your website.</li>
+        <li><strong>ClawBot AI Voice:</strong> Inbound/outbound AI voice agent for automated call handling and appointment scheduling.</li>
+        <li><strong>Business OS Suite:</strong> Full-stack business automation including CRM integrations, analytics, and workflow tools (Full Business OS tier only).</li>
+      </ul>
+
+      <h2>3. Subscription Plans & Billing</h2>
+
+      <h3>3.1 Plans and Pricing</h3>
+      <table>
+        <thead>
+          <tr><th>Plan</th><th>Monthly Price</th><th>Features</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Credit Builder</td><td>$15/mo</td><td>Net 30 tradelines + bureau reporting</td></tr>
+          <tr><td>Credit + AI Chat</td><td>$147/mo</td><td>Credit Builder + ClawBot Chat</td></tr>
+          <tr><td>Credit + Chat + Voice</td><td>$297/mo</td><td>Credit + Chat + Voice Agent</td></tr>
+          <tr><td>Full Business OS</td><td>$497/mo</td><td>All features + Business OS Suite</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.2 Auto-Renewal</h3>
+      <p>All subscriptions are <strong>monthly, automatically renewing</strong>. Your payment method on file will be charged on the same calendar date each month ("Billing Date"). By subscribing, you authorize Witcrafters Inc to charge your payment method on each Billing Date until you cancel.</p>
+
+      <h3>3.3 Price Changes</h3>
+      <p>We reserve the right to change subscription pricing. We will provide at least <strong>30 days' advance written notice</strong> via email before any price increase takes effect. Continued use after the new pricing takes effect constitutes acceptance.</p>
+
+      <h3>3.4 Failed Payments</h3>
+      <p>If a payment fails, we will retry up to three (3) times over 7 days. If payment is not received, your account may be suspended and tradeline reporting paused until payment is current. We are not responsible for any impact to your credit profile resulting from a billing failure.</p>
+
+      <h2>4. Cancellation</h2>
+      <p>You may cancel your subscription at any time through your account dashboard or by contacting <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a>. Cancellation takes effect at the end of your current billing cycle. You will retain access to the platform until the end of the paid period. We do not prorate partial months. Please review our Refund Policy for further detail.</p>
+
+      <h2>5. Acceptable Use</h2>
+      <p>You agree not to use Biz-Pilot to:</p>
+      <ul>
+        <li>Violate any applicable federal, state, or local law or regulation</li>
+        <li>Submit false, fraudulent, or misleading business information</li>
+        <li>Attempt to manipulate credit bureau reports through illegitimate means</li>
+        <li>Reverse-engineer, scrape, or copy the platform or its AI models</li>
+        <li>Interfere with platform infrastructure or other users' access</li>
+        <li>Use ClawBot AI in connection with illegal, deceptive, or harassing communications</li>
+        <li>Impersonate any person, business, or entity</li>
+        <li>Use the platform for any purpose other than legitimate business operations</li>
+      </ul>
+      <p>Violation of acceptable use policies may result in immediate account termination without refund.</p>
+
+      <h2>6. Credit Building — No Guaranteed Results</h2>
+      <div class="warning">
+        Biz-Pilot does not guarantee specific credit scores, Paydex scores, or credit approvals. Credit outcomes depend on multiple factors outside our control, including bureau processing timelines, existing credit history, payment behavior, and lender criteria. See our Credit Disclosure for full details.
+      </div>
+
+      <h2>7. ClawBot AI — Important Disclosures</h2>
+      <ul>
+        <li>ClawBot AI is an automated system and is not a licensed attorney, financial advisor, or medical professional. It should not be relied upon for legal, financial, or medical advice.</li>
+        <li>You are responsible for reviewing and complying with all applicable laws when deploying ClawBot AI, including the Telephone Consumer Protection Act (TCPA), CAN-SPAM Act, and Florida's Telemarketing laws.</li>
+        <li>You are responsible for ensuring that your use of ClawBot voice agents complies with call recording consent laws in all applicable states.</li>
+        <li>Witcrafters Inc is not liable for outcomes resulting from AI-generated communications dispatched through your account.</li>
+      </ul>
+
+      <h2>8. Intellectual Property</h2>
+      <p>All platform software, ClawBot AI models, interfaces, branding, and content are the exclusive property of Witcrafters Inc and are protected by U.S. and international intellectual property laws. Your subscription grants you a limited, non-exclusive, non-transferable license to use Biz-Pilot for your internal business purposes only.</p>
+      <p>You retain ownership of your business data and content submitted to the platform. By using Biz-Pilot, you grant Witcrafters Inc a limited license to use your data to provide and improve the services.</p>
+
+      <h2>9. Disclaimer of Warranties</h2>
+      <p>THE PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE PLATFORM WILL BE UNINTERRUPTED, ERROR-FREE, OR THAT CREDIT BUREAU REPORTING WILL ACHIEVE ANY PARTICULAR OUTCOME.</p>
+
+      <h2>10. Limitation of Liability</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY FLORIDA LAW, WITCRAFTERS INC'S TOTAL LIABILITY TO YOU FOR ANY CLAIM ARISING FROM OR RELATED TO THESE TERMS OR THE PLATFORM SHALL NOT EXCEED THE TOTAL AMOUNT PAID BY YOU TO WITCRAFTERS INC IN THE THREE (3) MONTHS PRECEDING THE CLAIM.</p>
+      <p>IN NO EVENT SHALL WE BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, LOSS OF BUSINESS, OR REPUTATIONAL HARM.</p>
+
+      <h2>11. Indemnification</h2>
+      <p>You agree to indemnify, defend, and hold harmless Witcrafters Inc and its officers, directors, employees, and agents from any claims, liabilities, damages, or expenses (including reasonable attorneys' fees) arising from your use of the platform, violation of these Terms, or infringement of any third-party rights.</p>
+
+      <h2>12. Governing Law & Dispute Resolution</h2>
+      <p>These Terms are governed by the laws of the <strong>State of Florida</strong>, without regard to conflict-of-law principles. Any dispute shall first be attempted to be resolved through good-faith negotiation. If unresolved within 30 days, disputes shall be submitted to binding arbitration under the American Arbitration Association (AAA) Commercial Arbitration Rules, conducted in <strong>Broward County, Florida</strong>. You waive the right to participate in class-action litigation.</p>
+
+      <h2>13. Termination</h2>
+      <p>We may suspend or terminate your account at any time for breach of these Terms, fraudulent activity, or non-payment. Upon termination, your license to use the platform ceases immediately. Sections 8–12 survive termination.</p>
+
+      <h2>14. Modifications</h2>
+      <p>We reserve the right to modify these Terms at any time. Material changes will be communicated with at least 30 days' notice. Continued use after changes are effective constitutes acceptance of the updated Terms.</p>
+
+      <div class="contact-box">
+        <div class="contact-icon">⚖️</div>
+        <div class="contact-info">
+          <strong>Legal Inquiries</strong>
+          Witcrafters Inc — Legal Department<br/>
+          <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a><br/>
+          Florida, United States
+        </div>
+      </div>
+    </div><!-- /terms -->
+
+
+    <!-- ══════════════════════════════════════
+         CREDIT DISCLOSURE
+    ══════════════════════════════════════ -->
+    <div class="doc" id="credit">
+      <div class="doc-header">
+        <div class="doc-badge">📊 Credit Disclosure</div>
+        <div class="doc-title">Credit Disclosure</div>
+        <div class="doc-meta">Effective Date: March 9, 2025 &nbsp;·&nbsp; Witcrafters Inc &nbsp;·&nbsp; biz-pilot.ai</div>
+      </div>
+
+      <div class="warning">
+        <strong>Important:</strong> Biz-Pilot is NOT a credit repair organization as defined under the Credit Repair Organizations Act (CROA), 15 U.S.C. § 1679 et seq. We do not offer to improve or remove negative credit information. We provide a legitimate tradeline reporting service for business credit building.
+      </div>
+
+      <h2>1. Nature of the Service</h2>
+      <p>Biz-Pilot's Credit Builder service establishes <strong>Net 30 vendor tradeline accounts</strong> for your registered business. When you make timely payments on these accounts, Witcrafters Inc reports your payment history as a data furnisher to the following business credit bureaus:</p>
+      <ul>
+        <li><strong>Dun &amp; Bradstreet (D&amp;B)</strong> — including Paydex Score reporting</li>
+        <li><strong>Experian Business</strong> — including Intelliscore reporting</li>
+        <li><strong>Equifax Business</strong> — including Payment Index reporting</li>
+      </ul>
+      <p>The purpose of this service is to help establish or grow a verifiable business credit profile by creating a positive payment history with recognized credit data furnishers.</p>
+
+      <h2>2. No Guaranteed Outcomes</h2>
+      <div class="callout">
+        <strong>Results will vary.</strong> Witcrafters Inc makes no representation, warranty, or guarantee that use of Biz-Pilot will result in a specific credit score, Paydex score, credit limit approval, loan approval, or any other particular credit outcome.
+      </div>
+      <p>Credit scores and profiles are determined by each bureau's proprietary algorithms and depend on many factors including, but not limited to:</p>
+      <ul>
+        <li>Your existing business and personal credit history</li>
+        <li>Number and age of existing tradelines</li>
+        <li>Payment timeliness on all accounts (not just Biz-Pilot)</li>
+        <li>Bureau data processing timelines (typically 30–90 days per reporting cycle)</li>
+        <li>Lender-specific underwriting criteria</li>
+        <li>Business age, revenue, and industry classification</li>
+      </ul>
+
+      <h2>3. How Tradeline Reporting Works</h2>
+      <ul>
+        <li>Upon enrollment, we create Net 30 tradeline accounts in your business name with Witcrafters Inc as the creditor of record.</li>
+        <li>Each monthly subscription payment is recorded and reported as an on-time payment.</li>
+        <li>Reports are submitted to bureaus on a <strong>monthly reporting cycle</strong>. It may take <strong>30 to 90 days</strong> from your first payment for tradelines to appear on your credit profile.</li>
+        <li>Late or missed payments will also be reported in accordance with bureau furnisher agreements.</li>
+        <li>Cancellation of your subscription will result in the tradeline being reported as closed. Closed accounts may remain on your credit profile per bureau retention policies.</li>
+      </ul>
+
+      <h2>4. FCRA — Your Rights as a Consumer</h2>
+      <p>As a data furnisher under the <strong>Fair Credit Reporting Act (FCRA), 15 U.S.C. § 1681 et seq.</strong>, Witcrafters Inc is obligated to:</p>
+      <ul>
+        <li>Report accurate and complete payment information</li>
+        <li>Investigate disputes within 30 days of receipt</li>
+        <li>Correct or delete inaccurate information discovered through investigation</li>
+        <li>Maintain written policies and procedures regarding accuracy</li>
+      </ul>
+
+      <h3>Your Rights Under FCRA</h3>
+      <ul>
+        <li>You have the right to dispute inaccurate or incomplete information in your credit file</li>
+        <li>You have the right to know what is in your credit file</li>
+        <li>You have the right to seek damages from violators</li>
+        <li>You have the right to a free credit report from each major bureau annually via <a href="https://www.annualcreditreport.com" target="_blank">AnnualCreditReport.com</a></li>
+      </ul>
+
+      <h2>5. Dispute Process</h2>
+      <p>If you believe Witcrafters Inc has reported inaccurate information to any credit bureau:</p>
+      <ol>
+        <li>Email <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a> with subject line: <strong>"FCRA Dispute"</strong></li>
+        <li>Include your full business name, EIN, the specific disputed item, and any supporting documentation</li>
+        <li>We will acknowledge receipt within 5 business days</li>
+        <li>We will complete our investigation and respond within <strong>30 days</strong> (or 45 days if you provide additional information)</li>
+        <li>If the dispute is valid, we will correct or delete the information and notify the relevant credit bureaus</li>
+      </ol>
+
+      <h2>6. SSN & EIN Data Use</h2>
+      <p>We collect your Social Security Number (SSN) and/or Employer Identification Number (EIN) solely for the following purposes:</p>
+      <ul>
+        <li>Business identity verification (KYB — Know Your Business)</li>
+        <li>Establishing tradeline accounts in your business name with credit bureaus</li>
+        <li>Complying with anti-money laundering (AML) and Bank Secrecy Act (BSA) obligations</li>
+        <li>Fraud prevention</li>
+      </ul>
+      <p>We do not use SSN/EIN data for marketing purposes and do not sell this information to third parties. This data is encrypted at rest and in transit.</p>
+
+      <h2>7. Not a Credit Repair Organization</h2>
+      <p>Witcrafters Inc does NOT:</p>
+      <ul>
+        <li>Claim the ability to remove or modify negative information from your credit report</li>
+        <li>Dispute legitimate negative items on your behalf</li>
+        <li>Guarantee credit score improvements</li>
+        <li>Advise you to make false statements to credit bureaus</li>
+        <li>Charge advance fees for credit repair services (as prohibited by CROA)</li>
+      </ul>
+
+      <h2>8. State Disclaimer</h2>
+      <p>This service is operated from the <strong>State of Florida</strong> and is intended for U.S. businesses only. Credit building outcomes may vary by state, business type, and industry. This disclosure does not constitute legal or financial advice. We recommend consulting with a licensed financial advisor regarding your specific credit needs.</p>
+
+      <div class="contact-box">
+        <div class="contact-icon">📊</div>
+        <div class="contact-info">
+          <strong>Credit Disputes & Inquiries</strong>
+          Witcrafters Inc — Credit Compliance<br/>
+          <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a><br/>
+          Subject line: "FCRA Dispute" or "Credit Inquiry"
+        </div>
+      </div>
+    </div><!-- /credit -->
+
+
+    <!-- ══════════════════════════════════════
+         REFUND POLICY
+    ══════════════════════════════════════ -->
+    <div class="doc" id="refund">
+      <div class="doc-header">
+        <div class="doc-badge">💳 Refund Policy</div>
+        <div class="doc-title">Refund Policy</div>
+        <div class="doc-meta">Effective Date: March 9, 2025 &nbsp;·&nbsp; Witcrafters Inc &nbsp;·&nbsp; biz-pilot.ai</div>
+      </div>
+
+      <div class="callout">
+        <strong>Summary:</strong> Biz-Pilot subscriptions are billed monthly. We offer a 7-day satisfaction review window for new subscribers. After that window, all charges are non-refundable. You may cancel at any time to stop future billing.
+      </div>
+
+      <h2>1. Subscription Model</h2>
+      <p>All Biz-Pilot plans are <strong>monthly recurring subscriptions</strong>. Your subscription begins on the date you complete your first payment and renews automatically each month on the same calendar date ("Billing Date") until you cancel.</p>
+
+      <h2>2. New Subscriber Satisfaction Window</h2>
+      <p>If you are a <strong>first-time subscriber</strong> and are not satisfied with Biz-Pilot for any reason, you may request a full refund within <strong>7 calendar days</strong> of your initial payment date. To request a refund under this provision:</p>
+      <ol>
+        <li>Email <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a> within 7 days of your first charge</li>
+        <li>Include your business name, account email, and reason for cancellation</li>
+        <li>Approved refunds are processed within <strong>5–10 business days</strong> to your original payment method</li>
+      </ol>
+      <div class="warning">
+        The 7-day satisfaction window applies only to your <strong>first subscription payment</strong>. It does not apply to renewals, plan upgrades, or reactivations.
+      </div>
+
+      <h2>3. General No-Refund Policy</h2>
+      <p>Except for the new subscriber satisfaction window described in Section 2, <strong>all subscription fees are non-refundable</strong>. This includes:</p>
+      <ul>
+        <li>Monthly renewal charges</li>
+        <li>Charges for plan upgrades or downgrades</li>
+        <li>Charges for periods during which you did not actively use the platform</li>
+        <li>Charges that occurred while your account was active but you forgot to cancel</li>
+        <li>Charges related to services already rendered (tradeline reports already submitted, AI sessions already used)</li>
+      </ul>
+      <p>We do not prorate partial months under any circumstances.</p>
+
+      <h2>4. How to Cancel</h2>
+      <p>You may cancel your subscription at any time using one of the following methods:</p>
+      <ul>
+        <li><strong>In-App:</strong> Navigate to Account Settings → Billing → Cancel Subscription</li>
+        <li><strong>By Email:</strong> Send cancellation request to <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a></li>
+      </ul>
+      <p>Cancellations must be received <strong>at least 24 hours before your next Billing Date</strong> to avoid being charged for the following month. Cancellation does not delete your account data immediately — your account will remain accessible until the end of your paid billing period.</p>
+
+      <h2>5. Effect of Cancellation on Credit Reporting</h2>
+      <div class="callout">
+        Upon cancellation of your Credit Builder subscription, Witcrafters Inc will cease reporting new tradeline activity to credit bureaus. Any previously reported tradelines will remain on your credit profile per bureau data retention policies (typically 7–10 years for positive accounts). We are not responsible for how credit bureaus handle or retain historical tradeline data after cancellation.
+      </div>
+
+      <h2>6. Effect of Cancellation on ClawBot AI</h2>
+      <p>Upon cancellation of any plan that includes ClawBot AI Chat or Voice, your ClawBot agents will be deactivated at the end of your billing period. Conversation logs and configuration data may be retained for up to 24 months in accordance with our Privacy Policy and may be requested for export prior to deactivation.</p>
+
+      <h2>7. Disputed Charges / Chargebacks</h2>
+      <p>If you believe you have been charged in error, please contact us at <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a> <strong>before</strong> initiating a chargeback with your bank. Unauthorized chargebacks may result in immediate account termination, a collections referral, and reporting to fraud prevention databases. We are happy to work with you to resolve billing disputes directly.</p>
+
+      <h2>8. Service Interruptions</h2>
+      <p>In the event of a significant, extended platform outage (exceeding 72 consecutive hours of downtime caused by Witcrafters Inc), we may, at our sole discretion, issue a prorated service credit for the affected period. Service credits are not cash refunds and may only be applied to future subscription fees.</p>
+
+      <h2>9. Florida Consumer Protection</h2>
+      <p>This refund policy is designed to comply with the Florida Deceptive and Unfair Trade Practices Act (FDUTPA), Fla. Stat. § 501.201 et seq. If you believe your consumer rights have been violated, you may contact the <strong>Florida Department of Agriculture and Consumer Services (FDACS)</strong> at 1-800-HELP-FLA or <a href="https://www.fdacs.gov" target="_blank">fdacs.gov</a>.</p>
+
+      <h2>10. Changes to This Policy</h2>
+      <p>We reserve the right to modify this Refund Policy at any time. Changes will be communicated with at least 30 days' advance notice via email and platform notification.</p>
+
+      <div class="contact-box">
+        <div class="contact-icon">💳</div>
+        <div class="contact-info">
+          <strong>Billing & Refund Requests</strong>
+          Witcrafters Inc — Billing Support<br/>
+          <a href="mailto:legal@biz-pilot.ai">legal@biz-pilot.ai</a><br/>
+          Response within 2 business days
+        </div>
+      </div>
+    </div><!-- /refund -->
+
+  </main>
+</div>
+
+<script>
+  function show(id, event) {
+    document.querySelectorAll('.doc').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (event && event.currentTarget) event.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  // Auto-activate tab based on URL hash — mobile safe
+  function activateFromHash() {
+    var hash = window.location.hash.replace('#', '');
+    var map = {'privacy':'privacy','terms':'terms','credit-disclosure':'credit','credit':'credit','refund-policy':'refund','refund':'refund'};
+    if (hash && map[hash]) { show(map[hash], null); }
+  }
+  window.addEventListener('load', function() {
+    activateFromHash();
+    setTimeout(activateFromHash, 200);
+  });
+  window.addEventListener('hashchange', activateFromHash);
+
+</script>
+</body>
+</html>

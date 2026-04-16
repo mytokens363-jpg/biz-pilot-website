@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Activate Your Credit Account — Biz-Pilot.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0c0b0a;--gold:#d97706;--text:#f7f7f7;--muted:rgba(255,255,255,.62);--card:#ffffff;--radius:18px;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"DM Sans",system-ui,sans-serif;background:radial-gradient(900px 520px at 18% -10%,rgba(217,119,6,.18),transparent 60%),var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;-webkit-font-smoothing:antialiased}
+    .logo{font-family:"DM Serif Display",serif;font-size:22px;margin-bottom:32px;text-align:center}
+    .logo span{color:var(--gold)}
+    .headline{font-size:30px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:8px}
+    .subline{color:var(--muted);font-size:15px;text-align:center;margin-bottom:12px;line-height:1.6}
+    .approved-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.3);color:#16a34a;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px}
+    .approved-badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:560px}
+    @media(max-width:560px){.cards{grid-template-columns:1fr}}
+    .card{background:var(--card);border:2px solid rgba(0,0,0,.08);border-radius:var(--radius);padding:24px;color:#111827;position:relative;transition:.2s;cursor:pointer}
+    .card:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(0,0,0,.35);border-color:rgba(217,119,6,.4)}
+    .card.featured{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,119,6,.3),0 16px 40px rgba(0,0,0,.3)}
+    .save-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0c0b0a;font-weight:800;font-size:11px;padding:4px 12px;border-radius:999px;letter-spacing:.05em;white-space:nowrap}
+    .period{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#9ca3af;margin-bottom:8px}
+    .price{font-size:42px;font-weight:800;letter-spacing:-.03em;color:#0c0b0a;line-height:1}
+    .price sup{font-size:22px;vertical-align:super;font-weight:700}
+    .price-note{font-size:13px;color:#6b7280;margin-top:4px;margin-bottom:16px}
+    .feature{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#374151;margin-bottom:8px;line-height:1.45}
+    .check{color:#16a34a;font-weight:900;flex-shrink:0;margin-top:1px}
+    .divider{height:1px;background:rgba(0,0,0,.07);margin:16px 0}
+    .select-btn{display:block;width:100%;padding:13px;border-radius:12px;font-weight:800;font-size:15px;text-align:center;cursor:pointer;border:none;transition:.15s;margin-top:4px}
+    .select-btn.monthly{background:rgba(217,119,6,.12);border:1.5px solid rgba(217,119,6,.35);color:#92400e}
+    .select-btn.monthly:hover{background:rgba(217,119,6,.2)}
+    .select-btn.annual{background:var(--gold);color:#0c0b0a}
+    .select-btn.annual:hover{background:#f59e0b}
+    .footer-note{margin-top:28px;font-size:12px;color:rgba(255,255,255,.4);text-align:center;line-height:1.6;max-width:420px}
+    .loading{opacity:0;pointer-events:none}
+  </style>
+</head>
+<body>
+
+  <div class="logo">Biz-Pilot<span>.</span>ai</div>
+
+  <div class="approved-badge">
+    <span class="dot"></span>
+    ✅ Approved — No Payment Today
+  </div>
+
+  <h1 class="headline">It's free — choose your plan</h1>
+  <p class="subline">No payment today. Your $2,500 NET30 credit line activates instantly. Your first invoice arrives by email — due in 30 days.</p>
+
+  <div style="text-align:center;margin-bottom:20px;font-size:13px;color:rgba(255,255,255,.55);letter-spacing:.02em">🔒 No credit card required &nbsp;·&nbsp; Invoice emailed after activation &nbsp;·&nbsp; Pay within 30 days</div>
+  <div class="cards">
+
+    <!-- Monthly -->
+    <div class="card">
+      <div class="period">Monthly</div>
+      <div class="price"><sup>$</sup>15</div>
+      <div class="price-note">per month · <strong style="color:#16a34a">first invoice NET30</strong></div>
+      <div class="divider"></div>
+      <div class="feature"><span class="check">✓</span> $2,500 NET30 credit line</div>
+      <div class="feature"><span class="check">✓</span> Reported to D&amp;B + Experian</div>
+      <div class="feature"><span class="check">✓</span> First invoice due in 30 days</div>
+      <div class="feature"><span class="check">✓</span> Autopay after that · cancel anytime</div>
+      <button class="select-btn monthly" id="btnMonthly">Activate Free — Invoice in 30 days →</button>
+    </div>
+
+    <!-- Annual (featured) -->
+    <div class="card featured">
+      <div class="save-badge">SAVE $81/yr</div>
+      <div class="period">Annual</div>
+      <div class="price"><sup>$</sup>99</div>
+      <div class="price-note">one-time · <strong style="color:#16a34a">first invoice NET30</strong></div>
+      <div class="divider"></div>
+      <div class="feature"><span class="check">✓</span> $2,500 NET30 credit line</div>
+      <div class="feature"><span class="check">✓</span> Reported to D&amp;B + Experian</div>
+      <div class="feature"><span class="check">✓</span> Invoice due in 30 days, pay once</div>
+      <div class="feature"><span class="check">✓</span> Best value — 6 months free</div>
+      <button class="select-btn annual" id="btnAnnual">Activate Free — Invoice in 30 days →</button>
+    </div>
+
+  </div>
+
+  <p class="footer-note">
+    No credit card required today. Witcrafters Inc. dba Biz-Pilot.ai · NET30 terms: invoice sent by email, due within 30 days of activation.
+    Payment reported to Dun &amp; Bradstreet and Experian Business Credit.
+  </p>
+
+<script>
+(function() {
+  var params = new URLSearchParams(location.search);
+  var id     = params.get('id');
+  var token  = params.get('token');
+
+  if (!id) {
+    document.body.innerHTML = '<p style="text-align:center;color:#f87171;margin-top:60px">Invalid link. Contact support@biz-pilot.ai</p>';
+    return;
+  }
+
+  function activate(plan) {
+    document.querySelectorAll('.select-btn').forEach(function(b){ b.disabled = true; b.textContent = 'Redirecting…'; });
+    fetch('https://api.biz-pilot.ai/api/enroll/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, plan: plan, token: token })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.dashboardUrl || d.checkoutUrl) {
+        location.href = d.dashboardUrl || d.checkoutUrl;
+      } else if (d.error) {
+        alert('Error: ' + d.error);
+        document.querySelectorAll('.select-btn').forEach(function(b){ b.disabled = false; });
+      } else {
+        alert('Something went wrong. Please contact support@biz-pilot.ai');
+        document.querySelectorAll('.select-btn').forEach(function(b){ b.disabled = false; });
+      }
+    })
+    .catch(function(){
+      alert('Something went wrong. Please contact support@biz-pilot.ai');
+      document.querySelectorAll('.select-btn').forEach(function(b){ b.disabled = false; });
+    });
+  }
+
+  document.getElementById('btnMonthly').addEventListener('click', function(){ activate('monthly'); });
+  document.getElementById('btnAnnual').addEventListener('click',  function(){ activate('annual');  });
+})();
+</script>
+
+</body>
+</html>

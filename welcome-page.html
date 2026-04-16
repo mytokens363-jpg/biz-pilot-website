@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Welcome to Biz-Pilot.ai — Your account is being set up</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#faf8f4;color:#1c1917;min-height:100vh;display:flex;flex-direction:column}
+nav{padding:0 40px;height:64px;display:flex;align-items:center;border-bottom:1px solid #e7e5e4;background:rgba(250,248,244,.92);backdrop-filter:blur(12px)}
+.logo{font-family:'DM Serif Display',serif;font-size:22px}.logo span{color:#d97706}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.card{background:#fff;border:1px solid #e7e5e4;border-radius:20px;padding:52px 44px;max-width:560px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+.icon{width:72px;height:72px;background:#1c1917;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 28px}
+h1{font-family:'DM Serif Display',serif;font-size:32px;letter-spacing:-.8px;margin-bottom:14px}
+.subtitle{font-size:16px;color:#6b7280;line-height:1.65;margin-bottom:32px}
+.status-row{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:10px;text-align:left}
+.status-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.status-text{flex:1}
+.status-label{font-size:14px;font-weight:600;color:#1c1917}
+.status-sub{font-size:12px;color:#6b7280;margin-top:1px}
+.dot-spin{width:32px;height:32px;border:3px solid #e5e7eb;border-top-color:#d97706;border-radius:50%;animation:spin 1s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.divider{border:none;border-top:1px solid #e7e5e4;margin:28px 0}
+.email-note{font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:24px}
+.email-note strong{color:#1c1917}
+.btn{display:inline-block;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .2s}
+.btn-dark{background:#1c1917;color:#fff}
+.btn-dark:hover{opacity:.85}
+.btn-ghost{background:transparent;color:#6b7280;border:1.5px solid #e5e7eb;margin-left:10px}
+.btn-ghost:hover{border-color:#1c1917;color:#1c1917}
+#embed-section{display:none;margin-top:28px;text-align:left}
+#embed-section h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.code-box{background:#1c1917;border-radius:10px;padding:14px 16px;font-family:'Courier New',monospace;font-size:12px;color:#a3e635;word-break:break-all;position:relative}
+.copy-btn{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+.copy-btn:hover{background:rgba(255,255,255,.22)}
+.success-check{color:#22c55e;font-size:22px}
+footer{padding:24px 40px;font-size:13px;color:#9ca3af;border-top:1px solid #e7e5e4;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+footer a{color:#d97706;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav><div class="logo">Biz-<span>Pilot</span>.ai</div></nav>
+
+<main>
+  <div class="card">
+    <div class="icon">🤖</div>
+    <h1>Payment confirmed!</h1>
+    <p class="subtitle">Your account is being set up right now. This takes about 30 seconds.</p>
+
+    <!-- Status rows -->
+    <div class="status-row" id="row-payment">
+      <div class="status-icon" style="background:#f0fdf4">✅</div>
+      <div class="status-text">
+        <div class="status-label">Payment received</div>
+        <div class="status-sub">Your subscription is active</div>
+      </div>
+    </div>
+
+    <div class="status-row" id="row-account">
+      <div class="dot-spin" id="spin-account"></div>
+      <div class="status-text">
+        <div class="status-label">Creating your account</div>
+        <div class="status-sub" id="sub-account">Setting up your ClawBot...</div>
+      </div>
+    </div>
+
+    <div class="status-row" id="row-email" style="opacity:.4">
+      <div class="status-icon" style="background:#f9fafb">📧</div>
+      <div class="status-text">
+        <div class="status-label">Sending welcome email</div>
+        <div class="status-sub">Includes your embed code</div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <p class="email-note">
+      Your embed snippet and setup instructions are on their way to <strong id="customer-email">your email</strong>.<br/>
+      Check your inbox in the next 60 seconds.
+    </p>
+
+    <!-- Shown after setup completes -->
+    <div id="embed-section">
+      <h3>Your embed code is ready:</h3>
+      <div class="code-box" id="embed-code-box">
+        <span id="embed-code-text">Loading...</span>
+        <button class="copy-btn" onclick="copyEmbed()">Copy</button>
+      </div>
+      <p style="font-size:12px;color:#6b7280;margin-top:8px;">Paste before &lt;/body&gt; on your website. That's it.</p>
+    </div>
+
+    <div style="margin-top:24px">
+      <a href="https://biz-pilot.ai/dashboard" class="btn btn-dark">Go to Dashboard →</a>
+      <a href="https://biz-pilot.ai/support" class="btn btn-ghost">Need help?</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2025 Biz-Pilot.ai</span>
+  <span>
+    <a href="https://biz-pilot.ai/privacy">Privacy</a> ·
+    <a href="https://biz-pilot.ai/terms">Terms</a> ·
+    <a href="mailto:support@biz-pilot.ai">support@biz-pilot.ai</a>
+  </span>
+</footer>
+
+<script>
+(function() {
+  // ── Parse URL params ──────────────────────────────────────────────────────
+  const params     = new URLSearchParams(window.location.search);
+  const plan       = params.get('plan')       || 'chat';
+  const sessionId  = params.get('session_id') || '';
+
+  // ── Poll for account status ───────────────────────────────────────────────
+  // After Stripe redirects here, n8n needs ~15-30 seconds to provision.
+  // We poll /api/provision-status?sessionId=XXX until it's ready.
+
+  const API = 'https://api.biz-pilot.ai';
+  let attempts = 0;
+  const MAX_ATTEMPTS = 20; // 20 × 3s = 60s max
+
+  async function checkStatus() {
+    attempts++;
+    try {
+      const res  = await fetch(`${API}/api/provision-status?sessionId=${encodeURIComponent(sessionId)}`);
+      const data = await res.json();
+
+      if (data.ready) {
+        onReady(data);
+        return;
+      }
+    } catch (e) {
+      // Network error — keep retrying
+    }
+
+    if (attempts >= MAX_ATTEMPTS) {
+      onTimeout();
+      return;
+    }
+
+    // Update sub-text to show progress
+    const subs = [
+      'Setting up your ClawBot...',
+      'Connecting to AI engine...',
+      'Configuring your bot personality...',
+      'Almost there...',
+    ];
+    const el = document.getElementById('sub-account');
+    if (el) el.textContent = subs[Math.min(attempts - 1, subs.length - 1)];
+
+    setTimeout(checkStatus, 3000);
+  }
+
+  function onReady(data) {
+    // Account row — done
+    const spinEl = document.getElementById('spin-account');
+    if (spinEl) spinEl.outerHTML = '<div class="status-icon" style="background:#f0fdf4">✅</div>';
+    document.getElementById('sub-account').textContent = 'Your account is live!';
+
+    // Email row — done
+    const emailRow = document.getElementById('row-email');
+    emailRow.style.opacity = '1';
+    emailRow.querySelector('.status-icon').innerHTML = '✅';
+    emailRow.querySelector('.status-icon').style.background = '#f0fdf4';
+    emailRow.querySelector('.status-sub').textContent = 'Check your inbox now';
+
+    // Show embed code if available
+    if (data.embedSnippet) {
+      const section  = document.getElementById('embed-section');
+      const codeText = document.getElementById('embed-code-text');
+      codeText.textContent = data.embedSnippet;
+      section.style.display = 'block';
+    }
+
+    // Show customer email
+    if (data.email) {
+      document.getElementById('customer-email').textContent = data.email;
+    }
+  }
+
+  function onTimeout() {
+    const spinEl = document.getElementById('spin-account');
+    if (spinEl) spinEl.outerHTML = '<div class="status-icon" style="background:#fef3c7">⏳</div>';
+    document.getElementById('sub-account').textContent = 'Taking longer than expected — check your email shortly';
+  }
+
+  function copyEmbed() {
+    const text = document.getElementById('embed-code-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+  window.copyEmbed = copyEmbed;
+
+  // Start polling after a short delay (let n8n start processing)
+  if (sessionId) {
+    setTimeout(checkStatus, 5000);
+  } else {
+    // No session ID — static demo mode
+    document.getElementById('sub-account').textContent = 'Check your email for setup instructions';
+  }
+})();
+</script>
+</body>
+</html>

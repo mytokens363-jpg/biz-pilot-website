@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Get Started — Biz-Pilot.ai</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink:     #1c1917;
+  --ink-2:   #292524;
+  --gold:    #d97706;
+  --gold-lt: #fef3c7;
+  --stone:   #a8a29e;
+  --mist:    #f4f0ea;
+  --white:   #faf8f4;
+  --border:  #e7e2d9;
+  --red:     #dc2626;
+  --green:   #16a34a;
+  --radius:  14px;
+  --shadow:  0 8px 40px rgba(0,0,0,.13);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px;
+  background: rgba(28,25,23,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  display: flex; align-items: center; padding: 0 32px;
+}
+.logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fff; text-decoration: none; }
+.logo span { color: var(--gold); }
+nav a.back {
+  margin-left: auto; font-size: 13px; color: var(--stone);
+  text-decoration: none; display: flex; align-items: center; gap: 6px;
+  transition: color .2s;
+}
+nav a.back:hover { color: #fff; }
+
+/* ── Layout ────────────────────────────────────────────────────────────────── */
+main {
+  flex: 1;
+  padding: 100px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.page-header { text-align: center; max-width: 520px; margin-bottom: 36px; }
+.page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  letter-spacing: -.8px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.page-header p { font-size: 15px; color: #6b6259; line-height: 1.65; }
+
+/* ── Plan toggle ───────────────────────────────────────────────────────────── */
+.plan-toggle {
+  display: flex;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 4px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  position: relative;
+}
+.plan-toggle input[type=radio] { display: none; }
+.plan-toggle label {
+  padding: 9px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--stone);
+  cursor: pointer;
+  transition: color .25s;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.plan-toggle label .price { font-weight: 700; }
+.plan-toggle label .badge {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 100px;
+  margin-left: 6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+#plan-monthly:checked ~ label[for=plan-monthly],
+#plan-annual:checked  ~ label[for=plan-annual] {
+  color: var(--ink);
+}
+.toggle-pill {
+  position: absolute;
+  top: 4px; bottom: 4px;
+  border-radius: 100px;
+  background: var(--gold-lt);
+  border: 1.5px solid #fcd34d;
+  transition: left .25s cubic-bezier(.4,0,.2,1), width .25s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Progress stepper ──────────────────────────────────────────────────────── */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 28px;
+  width: 100%;
+  max-width: 480px;
+}
+.step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500; color: var(--stone);
+}
+.step.active { color: var(--ink); }
+.step.done   { color: var(--green); }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #e7e2d9;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  transition: all .3s;
+  flex-shrink: 0;
+}
+.step.active .step-num { background: var(--ink); color: #fff; }
+.step.done   .step-num { background: var(--green); color: #fff; }
+.step-label { white-space: nowrap; }
+.step-divider {
+  flex: 1;
+  height: 1.5px;
+  background: var(--border);
+  margin: 0 10px;
+}
+.step-divider.done { background: var(--green); }
+
+/* ── Card ──────────────────────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 40px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 540px) {
+  .card { padding: 28px 22px; }
+}
+
+/* ── Form sections ─────────────────────────────────────────────────────────── */
+.form-step { display: none; }
+.form-step.active { display: block; }
+
+.step-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px; letter-spacing: -.4px;
+  margin-bottom: 6px;
+}
+.step-sub { font-size: 13px; color: var(--stone); margin-bottom: 24px; line-height: 1.5; }
+
+/* ── Fields ────────────────────────────────────────────────────────────────── */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6b6259;
+  margin-bottom: 6px;
+}
+.field label .req { color: var(--gold); margin-left: 2px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
+
+input, select {
+  width: 100%;
+  height: 44px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input::placeholder { color: #b8b0a8; }
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217,119,6,.12);
+}
+input.error { border-color: var(--red); box-shadow: 0 0 0 3px rgba(220,38,38,.1); }
+.field-error { font-size: 12px; color: var(--red); margin-top: 4px; display: none; }
+.field-error.show { display: block; }
+
+/* EIN / DUNS special styling */
+.credential-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .credential-grid { grid-template-columns: 1fr; } }
+
+.credential-field {
+  background: var(--mist);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.credential-field label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px;
+  color: #8b7e74; margin-bottom: 6px; display: block;
+}
+.credential-field label .req { color: var(--gold); }
+.credential-field input {
+  background: #fff;
+  height: 40px;
+  font-size: 15px;
+  letter-spacing: .5px;
+  font-weight: 500;
+}
+.credential-hint {
+  font-size: 11px; color: var(--stone);
+  margin-top: 5px; line-height: 1.4;
+}
+.credential-hint a { color: var(--gold); text-decoration: none; }
+.credential-hint a:hover { text-decoration: underline; }
+
+/* Address */
+.addr-city-row { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 10px; }
+@media (max-width: 420px) { .addr-city-row { grid-template-columns: 1fr; } }
+
+select.state-sel {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a8a29e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* ── Plan summary card ─────────────────────────────────────────────────────── */
+.plan-summary {
+  background: var(--ink);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+.plan-summary .plan-name { color: #fff; font-size: 14px; font-weight: 600; }
+.plan-summary .plan-desc { color: var(--stone); font-size: 12px; margin-top: 2px; }
+.plan-summary .plan-price { color: var(--gold); font-size: 20px; font-weight: 700; white-space: nowrap; }
+
+/* ── Divider with label ────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .7px;
+  color: var(--stone); margin: 20px 0 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 50px;
+  border: none; border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(217,119,6,.35);
+}
+.btn-primary:hover { background: #b45309; box-shadow: 0 6px 20px rgba(217,119,6,.45); }
+.btn-primary:active { transform: scale(.98); }
+.btn-primary:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn-ghost {
+  background: transparent;
+  color: var(--stone);
+  border: 1.5px solid var(--border);
+  margin-top: 10px;
+}
+.btn-ghost:hover { border-color: #b8b0a8; color: var(--ink); }
+
+/* Loading spinner on button */
+.btn .spinner {
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+.btn.loading .btn-text { display: none; }
+.btn.loading .spinner { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Trust row ─────────────────────────────────────────────────────────────── */
+.trust-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; margin-top: 18px; flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--stone); }
+.trust-icon { font-size: 13px; }
+
+/* ── Success state ─────────────────────────────────────────────────────────── */
+.success-state { display: none; text-align: center; }
+.success-state .check-circle {
+  width: 64px; height: 64px;
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 20px;
+}
+.success-state h2 { font-family: 'DM Serif Display', serif; font-size: 24px; margin-bottom: 8px; }
+.success-state p { font-size: 14px; color: var(--stone); line-height: 1.65; }
+
+/* ── Error banner ──────────────────────────────────────────────────────────── */
+.error-banner {
+  background: #fef2f2; border: 1px solid #fca5a5;
+  border-radius: 10px; padding: 12px 16px;
+  font-size: 13px; color: #991b1b;
+  margin-bottom: 18px; display: none;
+}
+.error-banner.show { display: block; }
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+footer {
+  background: var(--ink); color: var(--stone);
+  padding: 20px 32px; font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+footer a { color: #78716c; text-decoration: none; }
+footer a:hover { color: var(--gold); }
+footer .links { display: flex; gap: 16px; }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+.form-step { animation: fadeUp .3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Biz-<span>Pilot</span>.ai</a>
+  <a class="back" href="/">← Back to site</a>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Start building your<br/><em>business credit</em> today.</h1>
+    <p>Takes under 2 minutes. Your first Net 30 tradeline reports to D&B within 30 days.</p>
+  </div>
+
+  <!-- Plan toggle -->
+  <div class="plan-toggle" id="planToggle">
+    <input type="radio" name="plan_billing" id="plan-monthly" value="monthly" checked/>
+    <input type="radio" name="plan_billing" id="plan-annual"  value="annual"/>
+    <label for="plan-monthly"><span class="price">$15/mo</span> Monthly</label>
+    <label for="plan-annual"><span class="price">$99/yr</span> Annual <span class="badge">Save $81</span></label>
+    <div class="toggle-pill" id="togglePill"></div>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper" id="stepper">
+    <div class="step active" id="s1">
+      <div class="step-num">1</div>
+      <div class="step-label">Your Info</div>
+    </div>
+    <div class="step-divider" id="div1"></div>
+    <div class="step" id="s2">
+      <div class="step-num">2</div>
+      <div class="step-label">Business Details</div>
+    </div>
+    <div class="step-divider" id="div2"></div>
+    <div class="step" id="s3">
+      <div class="step-num">3</div>
+      <div class="step-label">Checkout</div>
+    </div>
+  </div>
+
+  <!-- Form card -->
+  <div class="card" id="formCard">
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <!-- ── Step 1: Your Info ─────────────────────────────────────────────── -->
+    <div class="form-step active" id="step1">
+      <div class="step-title">Let's get you started</div>
+      <div class="step-sub">Basic info about you and your business.</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="first_name" placeholder="Marcus" autocomplete="given-name"/>
+          <div class="field-error" id="err-first_name">Required</div>
+        </div>
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" id="last_name" placeholder="Thompson" autocomplete="family-name"/>
+          <div class="field-error" id="err-last_name">Required</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Business Name <span class="req">*</span></label>
+        <input type="text" id="business_name" placeholder="Thompson HVAC LLC" autocomplete="organization"/>
+        <div class="field-error" id="err-business_name">Required</div>
+      </div>
+
+      <div class="field">
+        <label>Business Email <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="marcus@thompsonhvac.com" autocomplete="email"/>
+        <div class="field-error" id="err-email">Valid email required</div>
+      </div>
+
+      <div class="field">
+        <label>Phone Number <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="(305) 555-0192" autocomplete="tel"/>
+        <div class="field-error" id="err-phone">Valid phone required</div>
+      </div>
+
+      <button class="btn btn-primary" id="nextBtn1" onclick="goToStep2()">
+        <span class="btn-text">Continue →</span>
+        <div class="spinner"></div>
+      </button>
+    </div>
+
+    <!-- ── Step 2: Business Details ──────────────────────────────────────── -->
+    <div class="form-step" id="step2">
+      <!-- Plan summary bar -->
+      <div class="plan-summary" id="planSummary">
+        <div>
+          <div class="plan-name" id="summaryPlanName">Credit Builder</div>
+          <div class="plan-desc">Net 30 tradeline · D&B + Experian reporting</div>
+        </div>
+        <div class="plan-price" id="summaryPlanPrice">$15/mo</div>
+      </div>
+
+      <div class="step-title">Business details</div>
+      <div class="step-sub">Required for D&B and Experian reporting. All info is kept private.</div>
+
+      <!-- EIN + DUNS -->
+      <div class="credential-grid">
+        <div class="credential-field">
+          <label>EIN <span class="req">*</span></label>
+          <input type="text" id="ein" placeholder="12-3456789" maxlength="10"
+                 inputmode="numeric" autocomplete="off"/>
+          <div class="credential-hint">Your IRS Employer ID.<br/>
+            Don't have one? <a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank">Get it free →</a>
+          </div>
+          <div class="field-error" id="err-ein">Valid EIN required (XX-XXXXXXX)</div>
+        </div>
+        <div class="credential-field">
+          <label>DUNS Number <span class="req">*</span></label>
+          <input type="text" id="duns" placeholder="123456789" maxlength="9"
+                 inputmode="numeric" autocomplete="off"/>
+          <div class="credential-hint">9-digit D&B number.<br/>
+            Don't have one? <a href="https://www.dnb.com/duns-number/get-a-duns.html" target="_blank">Get it free →</a>
+          </div>
+          <div class="field-error" id="err-duns">9-digit DUNS required</div>
+        </div>
+      </div>
+
+
+      <!-- Website + Industry -->
+      <div class="field">
+        <label>Business Website <span class="req">*</span></label>
+        <input type="url" id="website" placeholder="https://yourbusiness.com" autocomplete="url"/>
+        <div class="field-hint" style="font-size:12px;color:#9ca3af;margin-top:4px">Used to install your AI chat widget</div>
+        <div class="field-error" id="err-website">Valid website URL required</div>
+      </div>
+
+      <div class="field">
+        <label>Industry <span class="req">*</span></label>
+        <select id="industry">
+          <option value="">Select your industry…</option>
+          <option>Law Firm / Legal</option>
+          <option>Medical / Healthcare</option>
+          <option>Dental Practice</option>
+          <option>Real Estate</option>
+          <option>Mortgage / Lending</option>
+          <option>Auto Dealership</option>
+          <option>HVAC / Plumbing / Electrical</option>
+          <option>Restaurant / Food Service</option>
+          <option>Retail / E-commerce</option>
+          <option>Fitness / Gym / Wellness</option>
+          <option>Insurance Agency</option>
+          <option>Accounting / Tax / Finance</option>
+          <option>Marketing Agency</option>
+          <option>Salon / Spa / Beauty</option>
+          <option>Construction / Contracting</option>
+          <option>Property Management</option>
+          <option>Logistics / Trucking</option>
+          <option>General Business</option>
+        </select>
+        <div class="field-hint" style="font-size:12px;color:#9ca3af;margin-top:4px">Your AI chat bot personality is tuned to your industry</div>
+        <div class="field-error" id="err-industry">Please select your industry</div>
+      </div>
+
+      <!-- Business Address -->
+      <div class="section-label">Business Address</div>
+
+      <div class="field">
+        <label>Street Address <span class="req">*</span></label>
+        <input type="text" id="address_street" placeholder="1234 NW 7th Ave" autocomplete="street-address"/>
+        <div class="field-error" id="err-address_street">Required</div>
+      </div>
+
+      <div class="addr-city-row">
+        <div class="field" style="margin-bottom:0">
+          <label>City <span class="req">*</span></label>
+          <input type="text" id="address_city" placeholder="Miami" autocomplete="address-level2"/>
+          <div class="field-error" id="err-address_city">Required</div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>State <span class="req">*</span></label>
+          <select id="address_state" class="state-sel" autocomplete="address-level1">
+            <option value="">ST</option>
+            <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+            <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+            <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+            <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+            <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+            <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+            <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+            <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+            <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+            <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+            <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+            <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+            <option>WI</option><option>WY</option>
+          </select>
+          <div class="field-error" id="err-address_state">Required</div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>ZIP <span class="req">*</span></label>
+          <input type="text" id="address_zip" placeholder="33101" maxlength="10" inputmode="numeric"/>
+          <div class="field-error" id="err-address_zip">Required</div>
+        </div>
+      </div>
+
+      <div style="height:20px"></div>
+
+      <button class="btn btn-primary" id="submitBtn" onclick="submitEnrollment()">
+        <span class="btn-text" id="submitBtnText">Continue to Checkout →</span>
+        <div class="spinner"></div>
+      </button>
+      <button class="btn btn-ghost" onclick="goToStep1()">← Back</button>
+    </div>
+
+    <!-- ── Step 3: Redirecting to Stripe ─────────────────────────────────── -->
+    <div class="form-step" id="step3">
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-size:40px;margin-bottom:16px">✅</div>
+        <div class="step-title">Application received ✓</div>
+        <p style="font-size:14px;color:var(--stone);margin-top:8px;">Your $2,500 NET30 credit line is under review. Expect an approval email within 2 business hours — no payment needed today.</p>
+        <div style="margin-top:20px;display:flex;justify-content:center">
+          <div style="width:32px;height:32px;border:3px solid #e7e2d9;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust signals -->
+    <div class="trust-row">
+      <div class="trust-item"><span class="trust-icon">🔒</span> SSL Encrypted</div>
+      <div class="trust-item"><span class="trust-icon">🆓</span> Free to start</div>
+      <div class="trust-item"><span class="trust-icon">📅</span> NET30 — pay in 30 days</div>
+      <div class="trust-item"><span class="trust-icon">📊</span> Reports to D&B</div>
+    </div>
+
+  </div><!-- /card -->
+</main>
+
+<footer>
+  <span>© 2025 Biz-Pilot.ai — Witcrafters Inc</span>
+  <div class="links">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/credit-disclosure">Credit Disclosure</a>
+    <a href="mailto:support@biz-pilot.ai">Support</a>
+  </div>
+</footer>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+const API = 'https://api.biz-pilot.ai';
+let currentStep = 1;
+
+// ── Plan toggle ───────────────────────────────────────────────────────────────
+function updateTogglePill() {
+  const pill     = document.getElementById('togglePill');
+  const toggle   = document.getElementById('planToggle');
+  const labels   = toggle.querySelectorAll('label');
+  const isAnnual = document.getElementById('plan-annual').checked;
+  const activeLabel = labels[isAnnual ? 1 : 0];
+  pill.style.left  = activeLabel.offsetLeft + 'px';
+  pill.style.width = activeLabel.offsetWidth + 'px';
+  updatePlanSummary();
+}
+
+function updatePlanSummary() {
+  const isAnnual = document.getElementById('plan-annual').checked;
+  document.getElementById('summaryPlanName').textContent  = 'Credit Builder';
+  document.getElementById('summaryPlanPrice').textContent = isAnnual ? '$99/yr' : '$15/mo';
+}
+
+document.getElementById('plan-monthly').addEventListener('change', updateTogglePill);
+document.getElementById('plan-annual').addEventListener('change', updateTogglePill);
+window.addEventListener('load', updateTogglePill);
+window.addEventListener('resize', updateTogglePill);
+
+// ── Stepper ───────────────────────────────────────────────────────────────────
+function setStep(n) {
+  currentStep = n;
+  [1,2,3].forEach(i => {
+    const el  = document.getElementById('step' + i);
+    const s   = document.getElementById('s' + i);
+    el.classList.toggle('active', i === n);
+    s.classList.remove('active', 'done');
+    if (i < n)  s.classList.add('done'),   s.querySelector('.step-num').textContent = '✓';
+    if (i === n) s.classList.add('active'), s.querySelector('.step-num').textContent = i;
+    if (i > n)   s.querySelector('.step-num').textContent = i;
+  });
+  [1,2].forEach(i => {
+    document.getElementById('div' + i).classList.toggle('done', i < n);
+  });
+  // Scroll card into view
+  document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── Validation helpers ────────────────────────────────────────────────────────
+function showError(id, msg) {
+  const inp = document.getElementById(id);
+  const err = document.getElementById('err-' + id);
+  inp.classList.add('error');
+  if (err) { err.textContent = msg || err.textContent; err.classList.add('show'); }
+}
+function clearError(id) {
+  const inp = document.getElementById(id);
+  const err = document.getElementById('err-' + id);
+  inp?.classList.remove('error');
+  err?.classList.remove('show');
+}
+function val(id) { return document.getElementById(id)?.value.trim() || ''; }
+function isEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+function isPhone(s) { return s.replace(/\D/g,'').length >= 10; }
+function isEIN(s)   { return /^\d{2}-?\d{7}$/.test(s.trim()); }
+function isDUNS(s)  { return /^\d{9}$/.test(s.replace(/[\s-]/g,'')); }
+function isZIP(s)   { return /^\d{5}(-\d{4})?$/.test(s.trim()); }
+
+// Auto-format EIN as XX-XXXXXXX
+document.getElementById('ein').addEventListener('input', function() {
+  let v = this.value.replace(/\D/g,'');
+  if (v.length > 2) v = v.slice(0,2) + '-' + v.slice(2,9);
+  this.value = v;
+});
+// Auto-format DUNS digits only
+document.getElementById('duns').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g,'').slice(0,9);
+});
+
+// Clear errors on input
+['first_name','last_name','business_name','email','phone',
+ 'ein','duns','address_street','address_city','address_state','address_zip']
+  .forEach(id => {
+    const el = document.getElementById(id);
+    el?.addEventListener('input', () => clearError(id));
+    el?.addEventListener('change', () => clearError(id));
+  });
+
+// ── Step navigation ───────────────────────────────────────────────────────────
+function goToStep1() { setStep(1); }
+
+function goToStep2() {
+  let ok = true;
+  if (!val('first_name'))         { showError('first_name', 'First name required'); ok = false; }
+  if (!val('last_name'))          { showError('last_name',  'Last name required');  ok = false; }
+  if (!val('business_name'))      { showError('business_name','Business name required'); ok = false; }
+  if (!isEmail(val('email')))     { showError('email', 'Enter a valid email');      ok = false; }
+  if (!isPhone(val('phone')))     { showError('phone', 'Enter a valid phone number'); ok = false; }
+  if (!ok) return;
+  setStep(2);
+  updatePlanSummary();
+}
+
+// ── Submission ────────────────────────────────────────────────────────────────
+async function submitEnrollment() {
+  // Validate step 2
+  let ok = true;
+  if (!isEIN(val('ein')))           { showError('ein',  'Enter your EIN (XX-XXXXXXX)'); ok = false; }
+  if (!isDUNS(val('duns')))         { showError('duns', '9-digit DUNS number required'); ok = false; }
+  if (!val('address_street'))       { showError('address_street', 'Address required'); ok = false; }
+  if (!val('address_city'))         { showError('address_city',   'City required'); ok = false; }
+  if (!val('address_state'))        { showError('address_state',  'State required'); ok = false; }
+  if (!isZIP(val('address_zip')))   { showError('address_zip',    'Valid ZIP required'); ok = false; }
+  if (!ok) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+  document.getElementById('errorBanner').classList.remove('show');
+
+  const billing = document.querySelector('input[name="plan_billing"]:checked').value;
+
+  const payload = {
+    firstName:      val('first_name'),
+    lastName:       val('last_name'),
+    businessName:   val('business_name'),
+    email:          val('email'),
+    phone:          val('phone'),
+    ein:            val('ein'),
+    duns:           val('duns'),
+    addressStreet:  val('address_street'),
+    addressCity:    val('address_city'),
+    addressState:   val('address_state'),
+    addressZip:     val('address_zip'),
+    plan:           'credit',
+    billing,          // 'monthly' | 'annual'
+  };
+
+  try {
+    const res  = await fetch(`${API}/api/enroll`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+
+    setStep(3);
+    // Chatbot plans → redirect to Stripe; Credit Builder → stay (NET30 confirmation)
+    if (data.checkoutUrl) {
+      setTimeout(() => { window.location.href = data.checkoutUrl; }, 1200);
+    }
+    // Credit Builder: step 3 already shows confirmation — no redirect needed
+
+  } catch (err) {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    const banner = document.getElementById('errorBanner');
+    banner.textContent = err.message;
+    banner.classList.add('show');
+    banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+</script>
+</body>
+</html>

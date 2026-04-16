@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Biz-Pilot.ai — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07090f;--gold:#d97706;--text:#ffffff;--muted:rgba(255,255,255,.7);--card:#111827;--radius:18px;--shadow:0 4px 24px rgba(0,0,0,.4);--green:#16a34a;--orange:#f97316;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"DM Sans",system-ui,sans-serif;background:radial-gradient(900px 600px at 15% -5%,rgba(217,119,6,.12),transparent 55%),var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,9,15,.9);border-bottom:1px solid rgba(217,119,6,.15)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .logo{font-family:"DM Serif Display",serif;font-size:22px;color:#fff}
+    .logo span{color:var(--gold)}
+    .sign-out{font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:transparent;cursor:pointer;color:#fff;transition:.15s}
+    .sign-out:hover{border-color:var(--gold);color:var(--gold)}
+
+    .due-banner{background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.3);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:16px;margin:20px 0 4px;flex-wrap:wrap}
+    .due-banner .icon{width:40px;height:40px;border-radius:12px;background:rgba(217,119,6,.15);border:1px solid rgba(217,119,6,.3);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .due-banner .info{flex:1;min-width:200px}
+    .due-banner .info strong{display:block;font-size:15px;font-weight:800;color:#fff;margin-bottom:3px}
+    .due-banner .info p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.5;margin:0}
+    .due-banner .pay-now-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--gold);color:#07090f;font-weight:800;font-size:14px;white-space:nowrap;flex-shrink:0;transition:.15s}
+    .due-banner .pay-now-btn:hover{background:#f59e0b;transform:translateY(-1px)}
+    .paid-banner{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:#4ade80;font-weight:600;font-size:14px}
+
+    .hero{padding:32px 0 8px}
+    .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .hero h1{font-family:"DM Serif Display",serif;font-size:36px;letter-spacing:-.01em;font-weight:400;line-height:1.15;color:#fff}
+    .hero p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.6;max-width:60ch}
+    .stats-chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:600;color:rgba(255,255,255,.8)}
+    .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+    .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;padding:12px 0 56px;align-items:start}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.hero h1{font-size:26px}}
+
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,transform .2s}
+    .card:hover{border-color:rgba(217,119,6,.3);transform:translateY(-2px)}
+    .card-header{padding:16px 18px 12px;border-bottom:1px solid rgba(255,255,255,.06);position:relative}
+    .card-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .2s}
+    .card:hover .card-header::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .card-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+    .card-body{padding:20px}
+
+    .big-num{font-family:"DM Serif Display",serif;font-size:46px;font-weight:400;letter-spacing:-.02em;color:#fff;margin:10px 0}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+    .badge.active{color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25)}
+    .badge.pending{color:#fb923c;background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.25)}
+    .badge.paid{color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25)}
+    .badge.unpaid{color:#fbbf24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25)}
+    .credit-meta{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;margin-top:12px}
+    .credit-meta strong{color:#fff}
+    .divider{height:1px;background:rgba(255,255,255,.07);margin:14px 0}
+
+    .kv{display:grid;grid-template-columns:80px 1fr;gap:8px 12px;margin-top:4px}
+    .k{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5);align-self:center}
+    .v{font-size:14px;font-weight:600;color:#fff}
+    .pay-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:12px 20px;border-radius:12px;background:var(--gold);color:#07090f;font-weight:800;font-size:14px;transition:.15s;box-shadow:0 8px 24px rgba(217,119,6,.25)}
+    .pay-btn:hover{background:#f59e0b;transform:translateY(-1px);box-shadow:0 12px 32px rgba(217,119,6,.35)}
+    .no-invoice{color:rgba(255,255,255,.4);font-size:14px;padding:12px 0}
+
+    .plan-row{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px 12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);margin-bottom:10px;transition:.15s}
+    .plan-row:hover{border-color:rgba(217,119,6,.25);background:rgba(217,119,6,.05)}
+    .plan-name{font-weight:700;font-size:14px;color:#fff;grid-column:1;grid-row:1}
+    .plan-line{font-size:12px;font-weight:700;color:var(--gold);grid-column:1;grid-row:2}
+    .plan-price{font-size:12px;color:rgba(255,255,255,.5);grid-column:2;grid-row:1;text-align:right;align-self:center}
+    .upgrade-btn{grid-column:2;grid-row:2;padding:6px 12px;border-radius:8px;background:rgba(217,119,6,.15);border:1px solid rgba(217,119,6,.35);color:var(--gold);font-weight:700;font-size:12px;white-space:nowrap;transition:.15s;text-align:center}
+    .upgrade-btn:hover{background:var(--gold);color:#07090f}
+    .upgrade-note{font-size:12px;color:rgba(255,255,255,.35);margin-top:4px;line-height:1.5}
+    @media(max-width:900px){.plan-row{grid-template-columns:1fr 1fr}.upgrade-btn{grid-column:span 2;text-align:center;padding:9px}}
+
+    .state-panel{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);margin:16px 0}
+    .state-panel h3{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px}
+    .state-panel p{font-size:14px;color:rgba(255,255,255,.8);line-height:1.55}
+    .spinner{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.1);border-top-color:var(--gold);animation:spin .9s linear infinite;flex-shrink:0}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="logo">Biz-Pilot<span>.</span>ai</div>
+      <a class="sign-out" id="signOut" href="#">Sign Out</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="due-banner hidden" id="dueBanner">
+      <div class="icon">⚠️</div>
+      <div class="info">
+        <strong id="bannerTitle">Payment due — NET30 Invoice</strong>
+        <p id="bannerMsg">Your credit line is active. Invoice payment is due within 30 days to maintain your account and credit reporting.</p>
+      </div>
+      <a class="pay-now-btn" id="bannerPayBtn" href="#" target="_blank">Pay Invoice →</a>
+    </div>
+    <div class="paid-banner hidden" id="paidBanner">
+      ✅ &nbsp;Invoice paid — your credit line is active and being reported to D&amp;B + Experian.
+    </div>
+    <section class="hero">
+      <p class="kicker">Client Dashboard</p>
+      <h1>Welcome back, <span id="bizName">—</span></h1>
+      <p>Your credit account, invoices, and upgrade options — all in one place.</p>
+      <div class="stats-chips">
+        <div class="chip"><span class="dot"></span> Credit Line Active</div>
+        <div class="chip"><span class="dot"></span> NET30 Terms</div>
+        <div class="chip"><span class="dot"></span> Reports to D&amp;B + Experian</div>
+      </div>
+    </section>
+    <div class="state-panel" id="loadingState">
+      <div class="spinner"></div>
+      <div><h3>Loading</h3><p>Fetching your dashboard…</p></div>
+    </div>
+    <div class="state-panel hidden" id="errorState">
+      <div style="width:20px;height:20px;border-radius:6px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);display:flex;align-items:center;justify-content:center;color:#fca5a5;font-weight:900;flex-shrink:0">!</div>
+      <div><h3>Session Error</h3><p id="errorMsg">Session expired. Contact <a href="mailto:support@biz-pilot.ai" style="color:var(--gold)">support@biz-pilot.ai</a></p></div>
+    </div>
+    <div class="grid hidden" id="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Your Credit Line</div></div>
+        <div class="card-body">
+          <div id="creditBadge" class="badge active"><span class="dot"></span> ACTIVE</div>
+          <div class="big-num" id="creditAmount">$2,500</div>
+          <div class="divider"></div>
+          <div class="credit-meta">
+            <strong>Reported to:</strong> Dun &amp; Bradstreet + Experian Business Credit<br/>
+            <strong>Issued by:</strong> Witcrafters Inc. dba Biz-Pilot.ai
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Latest Invoice</div></div>
+        <div class="card-body" id="invoiceBody">
+          <div class="no-invoice">No invoices yet.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Increase Your Credit Line</div></div>
+        <div class="card-body">
+          <div class="plan-row">
+            <div class="plan-name">ClawBot Chat</div>
+            <div class="plan-price">$147/mo</div>
+            <div class="plan-line">$5,000 NET30</div>
+            <a class="upgrade-btn" id="upgBtn-chat" href="#" data-plan="chat">Upgrade →</a>
+          </div>
+          <div class="plan-row">
+            <div class="plan-name">Voice + Chat</div>
+            <div class="plan-price">$297/mo</div>
+            <div class="plan-line">$10,000 NET30</div>
+            <a class="upgrade-btn" id="upgBtn-voice" href="#" data-plan="voice">Upgrade →</a>
+          </div>
+          <div class="plan-row">
+            <div class="plan-name">Full Suite</div>
+            <div class="plan-price">$497/mo</div>
+            <div class="plan-line">$15,000 NET30</div>
+            <a class="upgrade-btn" id="upgBtn-suite" href="#" data-plan="suite">Upgrade →</a>
+          </div>
+          <p class="upgrade-note">Upgrading increases your reported credit line immediately after activation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function() {
+  var params  = new URLSearchParams(location.search);
+  var token   = params.get('token');
+  var justPaid = params.get('paid') === 'true';
+  var $loading  = document.getElementById('loadingState');
+  var $error    = document.getElementById('errorState');
+  var $errMsg   = document.getElementById('errorMsg');
+  var $cards    = document.getElementById('cards');
+  var $due      = document.getElementById('dueBanner');
+  var $paid     = document.getElementById('paidBanner');
+  function fmt(n) {
+    return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0}).format(n);
+  }
+  function daysUntil(dateStr) {
+    var d = new Date(dateStr + 'T00:00:00');
+    var now = new Date(); now.setHours(0,0,0,0);
+    return Math.ceil((d - now) / 86400000);
+  }
+  function showError(msg) {
+    $loading.classList.add('hidden');
+    $error.classList.remove('hidden');
+    if (msg) $errMsg.innerHTML = msg;
+  }
+  document.getElementById('signOut').addEventListener('click', function(e){
+    e.preventDefault();
+    location.href = '/';
+  });
+  if (!token) {
+    showError('Session expired. Contact <a href="mailto:support@biz-pilot.ai" style="color:var(--gold)">support@biz-pilot.ai</a>');
+    return;
+  }
+  fetch('https://api.biz-pilot.ai/api/dashboard?token=' + encodeURIComponent(token))
+    .then(function(r){ if (!r.ok) throw new Error('auth'); return r.json(); })
+    .then(function(d) {
+      $loading.classList.add('hidden');
+      $cards.classList.remove('hidden');
+      document.getElementById('bizName').textContent = d.businessName || 'Your Business';
+      ['chat', 'voice', 'suite'].forEach(function(p) {
+        var btn = document.getElementById('upgBtn-' + p);
+        if (btn) btn.href = 'https://api.biz-pilot.ai/api/enroll/upgrade?plan=' + p + '&token=' + encodeURIComponent(token);
+      });
+      var badge = document.getElementById('creditBadge');
+      document.getElementById('creditAmount').textContent = fmt(d.creditLine || 2500);
+      if (d.status === 'active') {
+        badge.className = 'badge active';
+        badge.innerHTML = '<span class="dot"></span> ACTIVE';
+      } else {
+        badge.className = 'badge pending';
+        badge.innerHTML = '<span class="dot"></span> PENDING';
+      }
+      var invoices = d.invoices || [];
+      var inv = invoices[0];
+      var $ib = document.getElementById('invoiceBody');
+      if (inv) {
+        var isPaid = inv.status === 'paid';
+        var days   = daysUntil(inv.due_date);
+        var daysLabel = days > 0 ? days + ' days left' : (days === 0 ? 'Due today' : Math.abs(days) + ' days overdue');
+        $ib.innerHTML =
+          '<div class="kv">' +
+            '<div class="k">Invoice #</div><div class="v">' + inv.id + '</div>' +
+            '<div class="k">Plan</div><div class="v">' + (inv.plan_label || inv.plan || '—') + '</div>' +
+            '<div class="k">Amount</div><div class="v">' + fmt(inv.amount) + '</div>' +
+            '<div class="k">Due</div><div class="v">' + inv.due_date + ' <span style="color:rgba(255,255,255,.4);font-size:12px">(' + daysLabel + ')</span></div>' +
+            '<div class="k">Status</div><div class="v"><span class="badge ' + (isPaid ? 'paid' : 'unpaid') + '"><span class="dot"></span>' + (isPaid ? 'PAID' : 'UNPAID') + '</span></div>' +
+          '</div>' +
+          (!isPaid && inv.payment_url
+            ? '<a class="pay-btn" href="' + inv.payment_url + '" target="_blank">Pay Invoice →</a>'
+            : (isPaid ? '<p style="color:#4ade80;font-size:13px;font-weight:600;margin-top:12px">✅ Paid — reported to D&B + Experian</p>' : ''));
+        if (!isPaid && !justPaid) {
+          var urgency = days <= 5 ? '⚠️ Payment overdue or urgent' : '📄 Invoice due in ' + days + ' days';
+          document.getElementById('bannerTitle').textContent = urgency;
+          document.getElementById('bannerMsg').textContent = 'Invoice ' + inv.id + ' for ' + fmt(inv.amount) + ' is due ' + inv.due_date + '. Your credit line is active. Pay within NET30 terms to maintain your credit reporting.';
+          document.getElementById('bannerPayBtn').href = inv.payment_url || '#';
+          $due.classList.remove('hidden');
+        } else if (isPaid || justPaid) {
+          $paid.classList.remove('hidden');
+        }
+      }
+      if (justPaid && inv && inv.status !== 'paid') {
+        $paid.classList.remove('hidden');
+        $due.classList.add('hidden');
+      }
+    })
+    .catch(function() {
+      showError('Session expired or not found. Contact <a href="mailto:support@biz-pilot.ai" style="color:var(--gold)">support@biz-pilot.ai</a>');
+    });
+})();
+</script>
+</body>
+</html>

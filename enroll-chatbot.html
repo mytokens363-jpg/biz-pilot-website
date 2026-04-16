@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Get Your AI Chatbot — Biz-Pilot.ai</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet"/>
+<style>
+/* ── Dark theme with gold accent — matching biz-pilot.ai style ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:        #07090f;
+  --card-bg:   #11141d;
+  --gold:      #d97706;
+  --gold-hover:#b45309;
+  --white:     #ffffff;
+  --text:      #e5e7eb;
+  --muted:     #9ca3af;
+  --error:     #dc2626;
+  --border:    rgba(255,255,255,0.1);
+  --shadow:    0 8px 40px rgba(0,0,0,.5);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px;
+  background: rgba(7,9,15,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 32px;
+}
+.logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fff; text-decoration: none; }
+.logo span { color: var(--gold); }
+nav a.back {
+  margin-left: auto; font-size: 13px; color: var(--muted);
+  text-decoration: none; display: flex; align-items: center; gap: 6px;
+  transition: color .2s;
+}
+nav a.back:hover { color: #fff; }
+
+/* ── Layout ── */
+main {
+  flex: 1;
+  padding: 100px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-header { text-align: center; max-width: 580px; margin-bottom: 40px; }
+.page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  color: #fff;
+  letter-spacing: -.8px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.page-header p { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+/* ── Plan selector cards ── */
+.plans-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1040px;
+  margin-bottom: 40px;
+}
+@media (max-width: 1024px) { .plans-container { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .plans-container { grid-template-columns: 1fr; gap: 16px; } }
+
+.plan-card {
+  background: var(--card-bg);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.plan-card.selected {
+  border-color: var(--gold);
+  background: rgba(217,119,6,.08);
+}
+.plan-badge {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: #07090f;
+  font-size: 11px; font-weight: 800; padding: 4px 12px;
+  border-radius: 999px; letter-spacing: .5px; white-space: nowrap;
+}
+.plan-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: #fff; margin-bottom: 8px;
+}
+.plan-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px; font-weight: 900; color: var(--gold); margin-bottom: 6px;
+}
+.plan-price sup { font-size: 18px; vertical-align: super; }
+.plan-tagline { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+.plan-features { list-style: none; margin-bottom: 20px; }
+.plan-features li {
+  font-size: 13px; color: var(--text); padding: 6px 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.plan-features li::before {
+  content: '✓'; color: var(--gold); font-weight: 700; font-size: 14px;
+}
+.plan-radio { display: none; }
+.plan-card-indicator {
+  position: absolute; top: 20px; right: 20px;
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.plan-card.selected .plan-card-indicator {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.plan-card.selected .plan-card-indicator::after {
+  content: '✓'; color: #07090f; font-size: 12px; font-weight: 800;
+}
+
+/* ── Form card ── */
+.form-container {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 40px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 600px) { .form-container { padding: 28px 22px; } }
+
+.form-step { display: none; }
+.form-step.active { display: block; }
+
+.step-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: #fff; margin-bottom: 6px;
+}
+.step-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.field label span.req { color: var(--gold); margin-left: 2px; }
+
+input, select {
+  width: 100%;
+  height: 46px;
+  background: #07090f;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: #fff;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+input::placeholder { color: var(--muted); opacity: .5; }
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217,119,6,.15);
+}
+input.error { border-color: var(--error); box-shadow: 0 0 0 3px rgba(220,38,38,.15); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .field-row { grid-template-columns: 1fr; } }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  -webkit-appearance: none; appearance: none;
+}
+
+/* Error message */
+.error-banner {
+  background: rgba(220,38,38,.1);
+  border: 1px solid rgba(220,38,38,.5);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #fca5a5;
+  margin-bottom: 18px;
+  display: none;
+}
+.error-banner.show { display: block; }
+
+/* ── Buttons ── */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 52px;
+  border: none; border-radius: 12px;
+  font-size: 15px; font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.btn-primary {
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(217,119,6,.35);
+}
+.btn-primary:hover { background: var(--gold-hover); }
+.btn-primary:active { transform: scale(.98); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* Loading spinner */
+.btn .spinner {
+  width: 20px; height: 20px;
+  border: 3px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+.btn.loading .btn-text { display: none; }
+.btn.loading .spinner { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Trust row ── */
+.trust-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-top: 20px; flex-wrap: wrap; font-size: 11px; color: var(--muted);
+}
+.trust-item { display: flex; align-items: center; gap: 6px; }
+
+/* ── Footer ── */
+footer {
+  background: #05070b;
+  color: var(--muted);
+  padding: 20px 32px; font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border);
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--gold); }
+
+/* ── Animations ── */
+.form-step { animation: fadeUp .3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Biz-<span>Pilot</span>.ai</a>
+  <a class="back" href="/">← Back to site</a>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Choose your AI chatbot<br/><em>power level.</em></h1>
+    <p>No approval needed. No NET30 waiting. Get your ClawBot running in minutes — straight to Stripe checkout.</p>
+  </div>
+
+  <!-- Plan selector cards -->
+  <div class="plans-container">
+    <label class="plan-card" id="card-chat">
+      <input type="radio" name="chatbot_plan" value="chat" class="plan-radio" checked/>
+      <div class="plan-card-indicator"></div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">💬 Core Product</div>
+      <div class="plan-name">ClawBot AI Chat</div>
+      <div class="plan-price"><sup>$</sup>147<span>/mo</span></div>
+      <div class="plan-tagline">24/7 AI assistant on your website. Qualifies leads, answers questions, books appointments while you sleep.</div>
+      <ul class="plan-features">
+        <li>Everything in Credit Builder</li>
+        <li>AI chatbot on your website</li>
+        <li>Lead qualification flow</li>
+        <li>Appointment booking</li>
+        <li>CRM auto-sync</li>
+        <li>Custom brand &amp; voice</li>
+        <li>Monthly performance report</li>
+      </ul>
+    </label>
+
+    <label class="plan-card" id="card-voice">
+      <input type="radio" name="chatbot_plan" value="voice" class="plan-radio"/>
+      <div class="plan-badge">MOST POPULAR</div>
+      <div class="plan-card-indicator"></div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">📞 Power Product</div>
+      <div class="plan-name">Voice AI Agent</div>
+      <div class="plan-price"><sup>$</sup>297<span>/mo</span></div>
+      <div class="plan-tagline">An AI that answers your phone, handles inquiries, and books jobs. Sounds professional. Never calls in sick.</div>
+      <ul class="plan-features">
+        <li>Everything in ClawBot Chat</li>
+        <li>AI phone answering</li>
+        <li>Inbound call handling</li>
+        <li>Voicemail transcription</li>
+        <li>Auto call-back sequences</li>
+        <li>Bilingual support available</li>
+        <li>Call recording &amp; analytics</li>
+      </ul>
+    </label>
+
+    <label class="plan-card" id="card-suite">
+      <input type="radio" name="chatbot_plan" value="suite" class="plan-radio"/>
+      <div class="plan-card-indicator"></div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">🏆 Full Suite</div>
+      <div class="plan-name">Business OS</div>
+      <div class="plan-price"><sup>$</sup>497<span>/mo</span></div>
+      <div class="plan-tagline">The complete AI operating system. Chat + Voice + CRM + Reputation + Credit. Your business runs itself.</div>
+      <ul class="plan-features">
+        <li>Everything in Voice Agent</li>
+        <li>Full CRM pipeline</li>
+        <li>Reputation management</li>
+        <li>Review auto-requests</li>
+        <li>Email &amp; SMS campaigns</li>
+        <li>Business security suite</li>
+        <li>White-glove onboarding</li>
+      </ul>
+    </label>
+  </div>
+
+  <!-- Form container -->
+  <div class="form-container">
+    <div class="error-banner" id="errorBanner"></div>
+
+    <form id="chatbotForm">
+      <div class="field-row">
+        <div class="field">
+          <label>Business Name <span class="req">*</span></label>
+          <input type="text" id="businessName" placeholder="Thompson HVAC LLC" autocomplete="organization" required/>
+        </div>
+        <div class="field">
+          <label>Owner Name <span class="req">*</span></label>
+          <input type="text" id="ownerName" placeholder="Marcus Thompson" autocomplete="name" required/>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="marcus@thompsonhvac.com" autocomplete="email" required/>
+        </div>
+        <div class="field">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="(305) 555-0192" autocomplete="tel" required/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Website <span class="req">*</span></label>
+        <input type="url" id="website" placeholder="https://yourbusiness.com" autocomplete="url" required/>
+      </div>
+
+      <div class="field">
+        <label>Industry <span class="req">*</span></label>
+        <select id="industry" required>
+          <option value="">Select your industry…</option>
+          <option>General Business</option>
+          <option>HVAC & Plumbing</option>
+          <option>Real Estate</option>
+          <option>Legal Services</option>
+          <option>Healthcare & Medical</option>
+          <option>Auto Repair & Dealerships</option>
+          <option>Financial Services</option>
+          <option>Insurance</option>
+          <option>Home Services</option>
+          <option>Restaurants & Food</option>
+          <option>Retail & E-commerce</option>
+          <option>Education & Tutoring</option>
+          <option>Fitness & Wellness</option>
+          <option>Beauty & Salon</option>
+          <option>Property Management</option>
+          <option>Construction & Contractors</option>
+          <option>Accounting & Bookkeeping</option>
+          <option>Technology & IT</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submitBtn">
+        <span class="btn-text">Get Started →</span>
+        <div class="spinner"></div>
+      </button>
+
+    </form>
+
+    <!-- Trust signals -->
+    <div class="trust-row">
+      <div class="trust-item"><span>🔒</span> SSL Secured</div>
+      <div class="trust-item"><span>⚡</span> Instant Activation</div>
+      <div class="trust-item"><span>💳</span> No NET30 Wait</div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2025 Biz-Pilot.ai — Witcrafters Inc</span>
+  <div style="display:flex;gap:14px">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="mailto:support@biz-pilot.ai">Support</a>
+  </div>
+</footer>
+
+<script>
+// ── Plan card selection UI ──
+const planCards = document.querySelectorAll('.plan-card');
+const planRadios = document.querySelectorAll('.plan-radio');
+
+function updatePlanSelection() {
+  planRadios.forEach(radio => {
+    const card = radio.closest('.plan-card');
+    if (radio.checked) card.classList.add('selected');
+    else card.classList.remove('selected');
+  });
+}
+planCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const radio = card.querySelector('.plan-radio');
+    if (radio) { radio.checked = true; updatePlanSelection(); }
+  });
+});
+updatePlanSelection();
+
+// ── Form submission ──
+const API = 'https://api.biz-pilot.ai';
+const form = document.getElementById('chatbotForm');
+const submitBtn = document.getElementById('submitBtn');
+const errorBanner = document.getElementById('errorBanner');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorBanner.classList.remove('show');
+  
+  // Get selected plan
+  const selectedPlan = document.querySelector('input[name="chatbot_plan"]:checked')?.value;
+  if (!selectedPlan || !['chat','voice','suite'].includes(selectedPlan)) {
+    showError('Please select a plan');
+    return;
+  }
+
+  const payload = {
+    plan: selectedPlan,
+    businessName: document.getElementById('businessName').value.trim(),
+    ownerName: document.getElementById('ownerName').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    website: document.getElementById('website').value.trim(),
+    industry: document.getElementById('industry').value,
+  };
+
+  // Validate required fields
+  if (!payload.businessName || !payload.ownerName || !payload.email || 
+      !payload.phone || !payload.website || !payload.industry) {
+    showError('Please fill in all required fields');
+    return;
+  }
+
+  submitBtn.classList.add('loading');
+  submitBtn.disabled = true;
+
+  try {
+    const res = await fetch(`${API}/api/enroll/chatbot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+
+    // Redirect to Stripe checkout
+    window.location.href = data.checkoutUrl;
+
+  } catch (err) {
+    showError(err.message);
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+    errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
+
+function showError(msg) {
+  errorBanner.textContent = msg;
+  errorBanner.classList.add('show');
+}
+
+// Clear errors on input
+form.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', () => errorBanner.classList.remove('show'));
+  el.addEventListener('change', () => errorBanner.classList.remove('show'));
+});
+</script>
+
+</body>
+</html>
